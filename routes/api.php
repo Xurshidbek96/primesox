@@ -1,0 +1,45 @@
+<?php
+
+use App\Http\Controllers\Admin\CategoryController;
+use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\SubCategoryController;
+use App\Http\Controllers\Admin\TagController;
+use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\Auth\AuthController;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| API Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register API routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "api" middleware group. Make something great!
+|
+*/
+
+Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
+    return $request->user();
+});
+
+Route::auto('/auth', AuthController::class);
+
+// Admin Routes
+Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function(){
+    Route::auto('/client', ClientController::class);
+    Route::apiResources([
+        'tags' => TagController::class,
+        'categories' => CategoryController::class,
+        'sub_categories' => SubCategoryController::class,
+        'posts' => PostController::class,
+        'testimonials' => TestimonialController::class,
+    ]);
+});
+
+Route::get('/artisan/{name}', function ($name) {
+    \Artisan::call($name);
+    return 'OK';
+});
