@@ -28,7 +28,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::auto('/auth', AuthController::class);
 
 // Admin Routes
-Route::prefix('admin')->name('admin.')->group(function(){
+Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function(){
     Route::auto('/client', ClientController::class);
     Route::apiResources([
         'tags' => TagController::class,
