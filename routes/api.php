@@ -1,7 +1,10 @@
 <?php
 
+use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use App\Http\Controllers\Admin\TagController;
@@ -36,6 +39,9 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
         'sub_categories' => SubCategoryController::class,
         'posts' => PostController::class,
         'testimonials' => TestimonialController::class,
+        'plans' => PlanController::class,
+        'faqs' => FaqController::class,
+        'blogs' => BlogController::class,
     ]);
 });
 
