@@ -14,7 +14,7 @@ class CouponController extends Controller
      */
     public function index()
     {
-        $coupons = Coupon::latest()->get() ;
+        $coupons = CouponResource::collection(Coupon::latest()->get()) ;
 
         return $this->checkData($coupons) ;
     }

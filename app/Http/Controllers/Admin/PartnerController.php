@@ -46,7 +46,7 @@ class PartnerController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Partner $partner)
+    public function partnerUpdate(Request $request, Partner $partner)
     {
         $requestData = $request->all() ;
         if($request->hasFile('file')){

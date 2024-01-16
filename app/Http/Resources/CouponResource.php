@@ -16,10 +16,11 @@ class CouponResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'name_ru' => $this->name_ru,
-            'name_en' => $this->name_en,
+            'plan_id' => $this->plan->id,
             'plan_name_ru' => $this->plan->name_ru,
             'plan_name_en' => $this->plan->name_en,
+            'name_ru' => $this->name_ru,
+            'name_en' => $this->name_en,
             'discount' => $this->discount,
         ];
     }

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+	<!-- Boxicons -->
+	<link href='https://unpkg.com/boxicons@2.0.9/css/boxicons.min.css' rel='stylesheet'>
+	<!-- My CSS -->
+	<link rel="stylesheet" href="style.css">
+
+	<title>Admin iRoom</title>
+</head>
+<body>
+
+
+	<!-- SIDEBAR -->
+	<section id="sidebar">
+		<a href="index.html" class="brand">
+			<i class='bx bxs-smile'></i>
+			<!-- <img src="img/iRoom.png" width="100px"> -->
+			<span class="text"> Admin iRoom</span>
+		</a>
+		<ul class="side-menu top">
+			<li>
+				<a href="index.html">
+					<i class='bx bxs-dashboard' ></i>
+					<span class="text">Umumiy</span>
+				</a>
+			</li>
+			<li>
+				<a href="newariza.html">
+					<i class='bx bxs-shopping-bag-alt' ></i>
+					<span class="text">Yangi arizlalar</span>
+				</a>
+			</li>
+			<li class="active">
+				<a href="ariza.html">
+					<i class='bx bxs-shopping-bag-alt' ></i>
+					<span class="text">Ko'rib chiqilgan arizalar</span>
+				</a>
+			</li>
+			<li>
+				<a href="#">
+					<i class='bx bxs-doughnut-chart' ></i>
+					<span class="text">To'lov statistikasi</span>
+				</a>
+			</li>
+			
+			<li>
+				<a href="student.html">
+					<i class='bx bxs-group' ></i>
+					<span class="text">Talabalar</span>
+				</a>
+			</li>
+
+			<li>
+				<a href="student.html">
+					<i class='bx bxs-group' ></i>
+					<span class="text">Ijaradagi talablar</span>
+				</a>
+			</li>
+
+			<li>
+				<a href="#">
+					<i class='bx bxs-shopping-bag-alt' ></i>
+					<span class="text">Ijara xonadonlari</span>
+				</a>
+			</li>
+		</ul>
+		<ul class="side-menu">
+			<li>
+				<a href="#">
+					<i class='bx bxs-cog' ></i>
+					<span class="text">Sozlamalar</span>
+				</a>
+			</li>
+			<li>
+				<a href="#" class="logout">
+					<i class='bx bxs-log-out-circle' ></i>
+					<span class="text">Chiqish</span>
+				</a>
+			</li>
+		</ul>
+	</section>
+	<!-- SIDEBAR -->
+
+
+
+	<!-- CONTENT -->
+	<section id="content">
+		<!-- NAVBAR -->
+		<nav>
+			<i class='bx bx-menu' ></i>
+			<a href="#" class="nav-link">Filter</a>
+			<form action="#">
+				<div class="form-input">
+					<input type="search" placeholder="Search...">
+					<button type="submit" class="search-btn"><i class='bx bx-search' ></i></button>
+				</div>
+			</form>
+			<input type="checkbox" id="switch-mode" hidden>
+			<label for="switch-mode" class="switch-mode"></label>
+			<a href="#" class="notification">
+				<i class='bx bxs-bell' ></i>
+				<span class="num">8</span>
+			</a>
+			<a href="#" class="profile">
+				<img src="img/people.png">
+			</a>
+		</nav>
+		<!-- NAVBAR -->
+
+		<!-- MAIN -->
+		<main>
+			<div class="head-title">
+				<div class="left">
+					<h1>Avtomatika va Energetika</h1>
+					<ul class="breadcrumb">
+						Diqqat ! : Rad qilingan arizalar 4 kunda, Keyinga qoldirilgan arizalar esa 15 kunda tizimdan o'chib ketadi !
+					</ul>
+				</div>
+				<a href="#" class="btn-download">
+					<i class='bx bxs-cloud-download' ></i>
+					<span class="text">Download PDF</span>
+				</a>
+			</div>
+
+
+			<div class="table-data">
+				<div class="order">
+					<div class="head">
+						<h3>Arizalar</h3>
+						<i class='bx bx-search' ></i>
+						<i class='bx bx-filter' ></i>
+					</div>
+					<table>
+						<thead>
+							<tr>
+								<th>№</th>
+								<th>F.I.SH</th>
+								<th>Viloyati</th>
+								<th>Guruhi</th>
+								<th>Ariza vaqti</th>
+								<th>Statusi</th>
+							</tr>
+						</thead>
+						<tbody>
+							<tr>
+								<td>1</td>
+								<td>
+									<p>Abdullayev Jasur</p>
+								</td>
+								<td>Xorazm</td>
+								<td>21b-22</td>
+								<td>05-09-2022 | 15:36:54</td>
+								<td><span class="status completed">Qabul qilindi</span></td>
+							</tr>
+							<tr>
+								<td>2</td>
+								<td>
+									<p>Zokirov Sobir</p>
+								</td>
+								<td>Andijon</td>
+								<td>21b-22</td>
+								<td>02-09-2022 | 21:48:02</td>
+								<td><span class="status pending">Rad qilindi</span></td>
+							</tr>
+							<tr>
+								<td>3</td>
+								<td>
+									<p>Abdullayev Hamidjon</p>
+								</td>
+								<td>Toshkent</td>
+								<td>21b-22</td>
+								<td>31-28-2021 | 22:01:36</td>
+								<td><span class="status process">Keyinga qoldirildi</span></td>
+							</tr>
+
+							<tr>
+								<td>4</td>
+								<td>
+									<p>Abdullayev Jasur</p>
+								</td>
+								<td>Xorazm</td>
+								<td>21b-22</td>
+								<td>31-08-2022 | 15:36:54</td>
+								<td><span class="status completed">Qabul qilindi</span></td>
+							</tr>
+							<tr>
+								<td>5</td>
+								<td>
+									<p>Zokirov Sobir</p>
+								</td>
+								<td>Andijon</td>
+								<td>21b-22</td>
+								<td>30-08-2022 | 21:48:02</td>
+								<td><span class="status pending">Rad qilindi</span></td>
+							</tr>
+							<tr>
+								<td>6</td>
+								<td>
+									<p>Abdullayev Hamidjon</p>
+								</td>
+								<td>Toshkent</td>
+								<td>21b-22</td>
+								<td>29-28-2021 | 12:01:36</td>
+								<td><span class="status process">Keyinga qoldirildi</span></td>
+							</tr>
+			
+						</tbody>
+					</table>
+				</div>
+				
+			</div>
+		</main>
+		<!-- MAIN -->
+	</section>
+	<!-- CONTENT -->
+	
+
+	<script src="script.js"></script>
+</body>
+</html>

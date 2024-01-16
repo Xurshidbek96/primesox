@@ -53,8 +53,9 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
     Route::post('categoryUpdate/{category}', [CategoryController::class, 'categoryUpdate']) ;
     Route::post('subCategoryUpdate/{subCategory}', [SubCategoryController::class, 'subCategoryUpdate']) ;
     Route::post('postUpdate/{post}', [PostController::class, 'postUpdate']) ;
-    Route::post('testimonialUpdate/{post}', [TestimonialController::class, 'testimonialUpdate']) ;
-    Route::post('blogUpdate/{post}', [BlogController::class, 'blogUpdate']) ;
+    Route::post('testimonialUpdate/{testimonial}', [TestimonialController::class, 'testimonialUpdate']) ;
+    Route::post('blogUpdate/{blog}', [BlogController::class, 'blogUpdate']) ;
+    Route::post('partnerUpdate/{partner}', [PartnerController::class, 'partnerUpdate']) ;
 });
 
 Route::get('/artisan/{name}', function ($name) {
