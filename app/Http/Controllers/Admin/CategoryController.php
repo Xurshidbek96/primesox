@@ -57,15 +57,13 @@ class CategoryController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Category $category)
+    public function categoryUpdate(Request $request, Category $category)
     {
         $request->validate([
             // 'status' => 'numeric',
             'popular_category' => 'numeric',
             'popular_asist' => 'numeric',
         ]);
-
-        $requestData = $request->all() ;
 
         $requestData = $request->all() ;
 

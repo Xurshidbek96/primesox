@@ -48,9 +48,8 @@ class PlanController extends Controller
         $request->validate([
             'price' => 'numeric',
         ]);
-        $requestData = $request->all();
 
-        $data = $plan->update($requestData);
+        $data = $plan->update($request->all());
 
         return $this->checkData($data) ;
     }

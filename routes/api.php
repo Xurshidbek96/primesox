@@ -3,9 +3,12 @@
 use App\Http\Controllers\Admin\BlogController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ClientController;
+use App\Http\Controllers\Admin\CouponController;
 use App\Http\Controllers\Admin\FaqController;
+use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\Admin\SiteManagerController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\TestimonialController;
@@ -42,7 +45,16 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
         'plans' => PlanController::class,
         'faqs' => FaqController::class,
         'blogs' => BlogController::class,
+        'partners' => PartnerController::class,
+        'coupons' => CouponController::class,
+        'site_managers' => SiteManagerController::class,
     ]);
+
+    Route::post('categoryUpdate/{category}', [CategoryController::class, 'categoryUpdate']) ;
+    Route::post('subCategoryUpdate/{subCategory}', [SubCategoryController::class, 'subCategoryUpdate']) ;
+    Route::post('postUpdate/{post}', [PostController::class, 'postUpdate']) ;
+    Route::post('testimonialUpdate/{post}', [TestimonialController::class, 'testimonialUpdate']) ;
+    Route::post('blogUpdate/{post}', [BlogController::class, 'blogUpdate']) ;
 });
 
 Route::get('/artisan/{name}', function ($name) {

@@ -50,7 +50,7 @@ class TestimonialController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Testimonial $testimonial)
+    public function testimonialUpdate(Request $request, Testimonial $testimonial)
     {
         $request->validate([
             // 'status' => 'numeric',

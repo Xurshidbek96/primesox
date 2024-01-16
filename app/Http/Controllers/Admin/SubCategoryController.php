@@ -59,15 +59,13 @@ class SubCategoryController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, SubCategory $subCategory)
+    public function subCategoryUpdate(Request $request, SubCategory $subCategory)
     {
         $request->validate([
             // 'status' => 'numeric',
             'disable_comments' => 'numeric',
             'featured' => 'numeric',
         ]);
-
-        $requestData = $request->all() ;
 
         $requestData = $request->all() ;
 

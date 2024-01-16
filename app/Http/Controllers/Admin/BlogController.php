@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\BlogResource;
 use App\Models\Blog;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Validator;
 
 class BlogController extends Controller
 {
@@ -24,9 +25,15 @@ class BlogController extends Controller
      */
     public function store(Request $request)
     {
-        $request->validate([
-            'file' => 'nullable|file|mimes:mp4,avi,flv,mov,wmv|max:10240'
+        $validator = Validator::make($request->all(), [
+            'file' => 'nullable|file|mimes:mp4,avi,flv,mov,wmv|max:4096'
         ]);
+        if ($validator->fails()) {
+            if(!empty($validator->errors())){
+                $response['data'] = $validator->errors();
+                return response()->json($response);
+            }
+        }
 
         $requestData = $request->all() ;
 
@@ -51,7 +58,7 @@ class BlogController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, Blog $blog)
+    public function blogUpdate(Request $request, Blog $blog)
     {
 
         $requestData = $request->all() ;
