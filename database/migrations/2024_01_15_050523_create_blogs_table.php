@@ -17,6 +17,8 @@ return new class extends Migration
             $table->string('title_en')->nullable();
             $table->text('link')->nullable();
             $table->string('file')->nullable();
+            $table->string('duration_file')->nullable();
+            $table->string('size_file')->nullable();
             $table->timestamps();
         });
     }
