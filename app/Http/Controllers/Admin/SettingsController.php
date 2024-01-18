@@ -9,10 +9,10 @@ use Illuminate\Support\Facades\DB;
 class SettingsController extends Controller
 {
     public function connectDB($name, $id){
-        return DB::table($name)->where('id', $id)->firts();
+        return DB::table($name)->where('id', $id);
     }
     public function getShowBusinessInformation($id){
-        $data = $this->connectDB('business_informations', $id);
+        $data = $this->connectDB('business_informations', $id)->first();
 
         return $this->checkData($data) ;
     }
