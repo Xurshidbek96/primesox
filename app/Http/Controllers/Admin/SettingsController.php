@@ -20,7 +20,7 @@ class SettingsController extends Controller
     public function postUpdateBusinessInformation(Request $request, $id){
         $requestData = $request->all() ;
 
-        $data = $this->connectDB('business_informations', $id) ;
+        $data = $this->connectDB('business_informations', $id)->first() ;
         if($request->hasFile('file')){
 
             $request->validate([
