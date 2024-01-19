@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\SiteManagerController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -35,7 +36,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::auto('/auth', AuthController::class);
 
 // Admin Routes
-Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function(){
+Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function () {
     Route::auto('/client', ClientController::class);
     Route::auto('/settings', SettingsController::class);
     Route::apiResources([
@@ -52,12 +53,17 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
         'site_managers' => SiteManagerController::class,
     ]);
 
-    Route::post('categoryUpdate/{category}', [CategoryController::class, 'categoryUpdate']) ;
-    Route::post('subCategoryUpdate/{subCategory}', [SubCategoryController::class, 'subCategoryUpdate']) ;
-    Route::post('postUpdate/{post}', [PostController::class, 'postUpdate']) ;
-    Route::post('testimonialUpdate/{testimonial}', [TestimonialController::class, 'testimonialUpdate']) ;
-    Route::post('blogUpdate/{blog}', [BlogController::class, 'blogUpdate']) ;
-    Route::post('partnerUpdate/{partner}', [PartnerController::class, 'partnerUpdate']) ;
+    Route::post('categoryUpdate/{category}', [CategoryController::class, 'categoryUpdate']);
+    Route::post('subCategoryUpdate/{subCategory}', [SubCategoryController::class, 'subCategoryUpdate']);
+    Route::post('postUpdate/{post}', [PostController::class, 'postUpdate']);
+    Route::post('testimonialUpdate/{testimonial}', [TestimonialController::class, 'testimonialUpdate']);
+    Route::post('blogUpdate/{blog}', [BlogController::class, 'blogUpdate']);
+    Route::post('partnerUpdate/{partner}', [PartnerController::class, 'partnerUpdate']);
+
+    Route::get('/me', [AdminController::class, 'me']);
+    Route::post('/addAdmin', [AdminController::class, 'addAdmin']);
+    Route::put('/editAdmin', [AdminController::class, 'editAdmin']);
+    Route::delete('/deleteAdmin/{id}', [AdminController::class, 'deleteAdmin']);
 });
 
 Route::get('/artisan/{name}', function ($name) {
