@@ -1,0 +1,17 @@
+name: Deploy Application Lv
+
+on:
+  push:
+    branches: [ master ]
+
+jobs:
+  create-deployment-artifacts:
+    name: Create deployment artifacts
+    runs-on: self-hosted
+
+    steps:
+      - uses: actions/checkout@v3
+
+      - name: Composer install
+        run: |
+          composer install --no-dev --no-interaction --prefer-dist
