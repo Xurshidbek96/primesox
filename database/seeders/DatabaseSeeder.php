@@ -13,10 +13,12 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-             RolePermissionSeeder::class,
-             UserSeeder::class,
-             TagSeeder::class,
+            RolePermissionSeeder::class,
+            UserSeeder::class,
+            TagSeeder::class,
             SettingsSeeder::class,
+            SocialMediaSeeder::class,
+            AnalyticSeeder::class,
         ]);
         // \App\Models\User::factory(10)->create();
 

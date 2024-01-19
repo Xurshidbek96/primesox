@@ -43,8 +43,9 @@ class AdminController extends Controller
 
     public function editAdmin(Request $request)
     {
-        $input = $request->only(['email','password']);
+        $input = $request->only(['name','email','password']);
         $validator = Validator::make($input, [
+            'name' => 'required|min:3|max:32',
             'email' => 'required|email',
             'password' => 'required|min:8|max:16',
         ]);
@@ -54,6 +55,7 @@ class AdminController extends Controller
                 return response()->json($response);
             }
         }
+        $input['name'] = $request->name;
         $input['email'] = $request->email;
         $input['password'] = bcrypt($request->password);
         $update = User::find($request->user()->id)->update($input);

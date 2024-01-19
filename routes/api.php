@@ -8,7 +8,12 @@ use App\Http\Controllers\Admin\FaqController;
 use App\Http\Controllers\Admin\PartnerController;
 use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\PostController;
-use App\Http\Controllers\Admin\SettingsController;
+use App\Http\Controllers\Admin\Settings\AnalyticController;
+use App\Http\Controllers\Admin\Settings\BusinessInformationController;
+use App\Http\Controllers\Admin\Settings\DocumentController;
+use App\Http\Controllers\Admin\Settings\MenuController;
+use App\Http\Controllers\Admin\Settings\SeoController;
+use App\Http\Controllers\Admin\Settings\SocialMediaController;
 use App\Http\Controllers\Admin\SiteManagerController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use App\Http\Controllers\Admin\TagController;
@@ -38,7 +43,17 @@ Route::auto('/auth', AuthController::class);
 // Admin Routes
 Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function () {
     Route::auto('/client', ClientController::class);
-    Route::auto('/settings', SettingsController::class);
+
+    //settings api
+    Route::prefix('settings')->group(function () {
+        Route::auto('business', BusinessInformationController::class);
+        Route::auto('social-media', SocialMediaController::class);
+        Route::auto('analytic', AnalyticController::class);
+        Route::auto('document', DocumentController::class);
+        Route::auto('seo', SeoController::class);
+        Route::auto('menu', MenuController::class);
+    });
+
     Route::apiResources([
         'tags' => TagController::class,
         'categories' => CategoryController::class,
