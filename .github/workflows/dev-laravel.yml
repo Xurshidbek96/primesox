@@ -1,0 +1,43 @@
+name: Deploy Laravel
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  deploy:
+    runs-on: self-hosted
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v2
+
+    - name: Install Composer
+      run: |
+        php -r "copy('https://getcomposer.org/installer', 'composer-setup.php');"
+        php composer-setup.php --install-dir=/usr/local/bin --filename=composer
+        php -r "unlink('composer-setup.php');"
+
+    - name: Install dependencies
+      working-directory: /www/wwwroot/api.primesox.io
+      run: |
+        composer install --no-interaction --prefer-dist --optimize-autoloader
+
+    - name: Get latest code
+      working-directory: /www/wwwroot/api.primesox.io
+      run: |  
+        git pull
+
+    - name: Migrate database
+      working-directory: /www/wwwroot/api.primesox.io
+      run: |
+        php artisan migrate --force || true
+
+    - name: Clear cache
+      working-directory: /www/wwwroot/api.primesox.io  
+      run: |
+        php artisan config:cache
+        php artisan route:cache
+        php artisan optimize
+        php artisan view:clear
