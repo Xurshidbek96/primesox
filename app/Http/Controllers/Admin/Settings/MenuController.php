@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Validator;
 class MenuController extends Controller
 {
     /**
-     * Menu show using {id}
+     * Menu show all
      */
     public function getShow()
     {
@@ -29,7 +29,7 @@ class MenuController extends Controller
         $validator = Validator::make($requestData, [
             'name_ru' => 'nullable|min:2',
             'name_en' => 'nullable|min:2',
-            'link' => 'nullable|min:1'
+            'link' => 'nullable|min:10'
         ]);
         if ($validator->fails()) {
             if (!empty($validator->errors())) {
