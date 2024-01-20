@@ -17,4 +17,27 @@ jobs:
         
       - name: Directory Permissions  
         run: chmod -R 777 storage public bootstrap/cache
+
+      - name: Install dependencies
+        working-directory: /www/wwwroot/api.primesox.io
+        run: |
+         composer install --no-interaction --prefer-dist --optimize-autoloader
+        
+      - name: Get latest code 
+        working-directory: /www/wwwroot/api.primesox.io
+        run: |  
+         git pull
+        
+      - name: Migrate database
+        working-directory: /www/wwwroot/api.primesox.io
+        run: |
+         php artisan migrate
+        
+      - name: Clear cache
+        working-directory: /www/wwwroot/api.primesox.io  
+        run: |
+         php artisan config:cache
+         php artisan route:cache
+         php artisan optimize
+         php artisan view:clear
         
