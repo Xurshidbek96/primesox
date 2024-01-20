@@ -19,7 +19,7 @@ jobs:
     - name: Get latest code 
       working-directory: /www/wwwroot/api.primesox.io
       run: |  
-        git pull origin master
+        git pull
         
     - name: Migrate database
       working-directory: /www/wwwroot/api.primesox.io
@@ -31,3 +31,5 @@ jobs:
       run: |
         php artisan config:cache
         php artisan route:cache
+        php artisan optimize
+        php artisan view:clear
