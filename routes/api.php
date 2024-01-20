@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\PlanController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\Settings\AnalyticController;
 use App\Http\Controllers\Admin\Settings\BusinessInformationController;
+use App\Http\Controllers\Admin\Settings\CasesController;
 use App\Http\Controllers\Admin\Settings\DocumentController;
 use App\Http\Controllers\Admin\Settings\MenuController;
 use App\Http\Controllers\Admin\Settings\SeoController;
@@ -53,6 +54,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
         Route::auto('document', DocumentController::class);
         Route::auto('seo', SeoController::class);
         Route::auto('menu', MenuController::class);
+        Route::auto('cases', CasesController::class);
     });
 
     Route::apiResources([

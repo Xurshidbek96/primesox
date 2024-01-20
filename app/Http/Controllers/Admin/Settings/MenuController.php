@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Validator;
 class MenuController extends Controller
 {
     /**
-     * Document show using {id}
+     * Menu show using {id}
      */
     public function getShow()
     {
@@ -21,13 +21,14 @@ class MenuController extends Controller
 
 
     /**
-     * Document update using {id}
+     * Menu update using {id} or created menu
      */
-    public function postUpdate(Request $request, $id)
+    public function postUpdate(Request $request, $id=null)
     {
-        $requestData = $request->only(['name', 'link']);
+        $requestData = $request->only(['name_ru', 'name_en', 'link']);
         $validator = Validator::make($requestData, [
-            'name' => 'nullable|min:2',
+            'name_ru' => 'nullable|min:2',
+            'name_en' => 'nullable|min:2',
             'link' => 'nullable|min:1'
         ]);
         if ($validator->fails()) {
@@ -39,6 +40,15 @@ class MenuController extends Controller
         }
         $data = DB::table('menus')->where('id', $id);
         if ($data->count() == 0) {
+            $dataExists = DB::table('menus')
+                ->where('name_ru', $request->name_ru)
+                ->where('name_en', $request->name_en)
+                ->where('link', $request->link);
+            if ($dataExists->count() !== 0) {
+                $response['status'] = false;
+                $response['message'] = "Already menu!";
+                return response()->json($response);
+            }
             $insert = DB::table('menus')->insertGetId($requestData);
             if (!$insert) {
                 $response['status'] = false;
@@ -64,5 +74,34 @@ class MenuController extends Controller
         }
 
         return $this->checkData($update);
+    }
+
+
+    /**
+     * Menu delete using {id}
+     */
+    public function postDelete($id)
+    {
+        $validator = Validator::make(['id' => $id], [
+            'id' => 'required|exists:menus,id'
+        ]);
+        if ($validator->fails()) {
+            if (!empty($validator->errors())) {
+                $response['status'] = false;
+                $response['data'] = $validator->errors();
+                return response()->json($response);
+            }
+        }
+        $data = DB::table('menus')->where('id', $id);
+
+        if (!$data->delete()) {
+            $response['status'] = false;
+            $response['message'] = "Delete error!";
+            return response()->json($response);
+        }
+
+        $response['status'] = true;
+        $response['message'] = "Delete success!";
+        return response()->json($response);
     }
 }

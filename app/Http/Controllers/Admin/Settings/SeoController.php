@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Validator;
 class SeoController extends Controller
 {
     /**
-     * Document show using {id}
+     * Seo show using {id}
      */
     public function getShow($id)
     {
@@ -21,15 +21,17 @@ class SeoController extends Controller
 
 
     /**
-     * Document update using {id}
+     * Seo update using {id}
      */
-    public function postUpdate(Request $request, $id)
+    public function postUpdate(Request $request, $id=null)
     {
-        $requestData = $request->only(['title', 'keywords', 'description']);
+        $requestData = $request->only(['title_ru', 'title_en', 'keywords', 'description_ru', 'description_en']);
         $validator = Validator::make($requestData, [
-            'title' => 'nullable|min:2|max:100',
+            'title_ru' => 'nullable|min:2|max:100',
+            'title_en' => 'nullable|min:2|max:100',
             'keywords' => 'nullable|min:2|max:200',
-            'description' => 'nullable|min:1|max:200'
+            'description_ru' => 'nullable|min:1|max:200',
+            'description_en' => 'nullable|min:1|max:200'
         ]);
         if ($validator->fails()) {
             if (!empty($validator->errors())) {

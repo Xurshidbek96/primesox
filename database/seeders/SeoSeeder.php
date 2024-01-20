@@ -14,9 +14,11 @@ class SeoSeeder extends Seeder
     public function run(): void
     {
         DB::table('seo')->insert([
-            'title' => 'not available',
+            'title_ru' => 'not available',
+            'title_en' => 'not available',
             'keywords' => 'not available',
-            'description' => 'not available'
+            'description_ru' => 'not available',
+            'description_en' => 'not available'
         ]) ;
     }
 }

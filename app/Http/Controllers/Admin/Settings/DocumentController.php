@@ -23,15 +23,20 @@ class DocumentController extends Controller
     /**
      * Document update using {id}
      */
-    public function postUpdate(Request $request, $id)
+    public function postUpdate(Request $request, $id=null)
     {
-        $requestData = $request->only(['terms', 'privacy_policy', 'cookie_policy', 'cancellation_policy', 'service_level']);
+        $requestData = $request->only(['terms_ru', 'privacy_policy_ru', 'cookie_policy_ru', 'cancellation_policy_ru', 'service_level_ru', 'terms_en', 'privacy_policy_en', 'cookie_policy_en', 'cancellation_policy_en', 'service_level_en']);
         $validator = Validator::make($requestData, [
-            'terms' => 'nullable|min:5',
-            'privacy_policy' => 'nullable|min:5',
-            'cookie_policy' => 'nullable|min:5',
-            'cancellation_policy' => 'nullable|min:5',
-            'service_level' => 'nullable|min:5'
+            'terms_ru' => 'required|min:5',
+            'terms_en' => 'required|min:5',
+            'privacy_policy_ru' => 'required|min:5',
+            'privacy_policy_en' => 'required|min:5',
+            'cookie_policy_ru' => 'required|min:5',
+            'cookie_policy_en' => 'required|min:5',
+            'cancellation_policy_ru' => 'required|min:5',
+            'cancellation_policy_en' => 'required|min:5',
+            'service_level_ru' => 'required|min:5',
+            'service_level_en' => 'required|min:5'
         ]);
         if ($validator->fails()) {
             if (!empty($validator->errors())) {
