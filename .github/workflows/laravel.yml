@@ -1,14 +1,14 @@
-name: PR WorkFlow
+name: PR WorkFlow HP
 
 on:
-  pull_request:
+  push:
     branches:
       - master
       - staging
 
 jobs:
   app-tests:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     services:
       mysql:
         image: mysql:5.7
