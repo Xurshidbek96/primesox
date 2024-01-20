@@ -27,6 +27,8 @@ jobs:
       - name: Git pull repo
         working-directory: /www/wwwroot/api.primesox.io
         run: |
+         export HOME=/tmp
+         git config --global --add safe.directory /www/wwwroot/api.primesox.io
          git pull
 
       - name: Migrate database
