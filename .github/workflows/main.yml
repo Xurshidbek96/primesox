@@ -1,0 +1,18 @@
+name: PR WorkFlow
+
+on:
+  push:
+    branches:
+      - master
+      - staging
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Debug
+        run: |
+          echo "Current directory: $(pwd)"
+          echo "Contents of the current directory: $(ls -al)"
+          echo "PATH: $PATH"
+          echo "GitHub context: $GITHUB_CONTEXT"
