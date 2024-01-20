@@ -24,7 +24,7 @@ jobs:
            export HOME=/tmp
            composer install --no-interaction --prefer-dist --optimize-autoloader
 
-      - name: Migrate database
+      - name: Git pull repo
         working-directory: /www/wwwroot/api.primesox.io
         run: |
          git pull
