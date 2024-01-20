@@ -2,17 +2,24 @@ name: Deploy Application
 
 on:
   push:
-    branches: [ master ]
+    branches: [master]
 
 jobs:
-  create-deployment-artifacts:
-    name: Create deployment artifacts
+
+  build:
     runs-on: ubuntu-latest
 
- steps:
-  - uses: actions/checkout@v3
-  
-  - name: Compile CSS and Javascript
-    run: |
-      npm install
-      npm run prod
+    steps:
+    - uses: actions/checkout@v3
+      
+    - name: Install dependencies
+      run: |
+        npm install
+        
+    - name: Build
+      run: |
+        npm run build
+        
+    - name: Deploy
+      run: |
+        echo "Deploying..."
