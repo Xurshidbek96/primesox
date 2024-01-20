@@ -27,8 +27,9 @@ jobs:
       - name: Get latest code 
         working-directory: /www/wwwroot/api.primesox.io
         run: |  
-         git config --global --add safe.directory /www/wwwroot/api.primesox.io
-         git pull
+          export HOME=/path/to/home
+          git config --global --add safe.directory /www/wwwroot/api.primesox.io
+          git pull
 
       - name: Migrate database
         working-directory: /www/wwwroot/api.primesox.io
