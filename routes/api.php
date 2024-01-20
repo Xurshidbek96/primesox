@@ -16,6 +16,7 @@ use App\Http\Controllers\Admin\Settings\MenuController;
 use App\Http\Controllers\Admin\Settings\SeoController;
 use App\Http\Controllers\Admin\Settings\SideMenuController;
 use App\Http\Controllers\Admin\Settings\SocialMediaController;
+use App\Http\Controllers\Admin\Settings\UseLinksController;
 use App\Http\Controllers\Admin\SiteManagerController;
 use App\Http\Controllers\Admin\SubCategoryController;
 use App\Http\Controllers\Admin\TagController;
@@ -41,7 +42,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 });
 
 Route::post('/auth/register', [AuthController::class,'postRegister']);
-Route::post('/auth/login', [AuthController::class,'postLogin'])->name('login');
+Route::post('/auth/login', [AuthController::class,'postLogin']);
 
 // Admin Routes
 Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function () {
@@ -57,6 +58,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
         Route::auto('menu', MenuController::class);
         Route::auto('cases', CasesController::class);
         Route::auto('side-menu', SideMenuController::class);
+        Route::auto('use-link', UseLinksController::class);
     });
 
     Route::apiResources([
@@ -80,6 +82,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
     Route::post('blogUpdate/{blog}', [BlogController::class, 'blogUpdate']);
     Route::post('partnerUpdate/{partner}', [PartnerController::class, 'partnerUpdate']);
 
+    Route::get('/show', [AdminController::class, 'show']);
     Route::get('/me', [AdminController::class, 'me']);
     Route::post('/addAdmin', [AdminController::class, 'addAdmin']);
     Route::put('/editAdmin', [AdminController::class, 'editAdmin']);

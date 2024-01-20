@@ -21,7 +21,7 @@ class SideMenuController extends Controller
 
 
     /**
-     * Side Menu update using {id} or created menu
+     * Side Menu update using {id} or created side menu
      */
     public function postUpdate(Request $request, $id=null)
     {

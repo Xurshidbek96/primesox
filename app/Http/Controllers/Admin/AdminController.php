@@ -6,17 +6,26 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\DB;
 
 class AdminController extends Controller
 {
+    public function show()
+    {
+        $data = User::role('admin')->limit(100)->get();
+
+        return $data;
+    }
+
     public function me(Request $request)
     {
         return $request->user();
     }
     public function addAdmin(Request $request)
     {
-        $input = $request->only(['email','password']);
+        $input = $request->only(['name', 'email','password']);
         $validator = Validator::make($input, [
+            'name' => 'nullable|min:3|max:64',
             'email' => 'required|email',
             'password' => 'required|min:8|max:16',
         ]);
