@@ -24,12 +24,12 @@ jobs:
            export HOME=/tmp
            composer install --no-interaction --prefer-dist --optimize-autoloader
 
-        
       - name: Get latest code 
         working-directory: /www/wwwroot/api.primesox.io
         run: |  
+         git config --global --add safe.directory /www/wwwroot/api.primesox.io
          git pull
-        
+
       - name: Migrate database
         working-directory: /www/wwwroot/api.primesox.io
         run: |
