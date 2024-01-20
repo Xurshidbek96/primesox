@@ -21,7 +21,9 @@ jobs:
       - name: Install dependencies
         working-directory: /www/wwwroot/api.primesox.io
         run: |
-         composer install --no-interaction --prefer-dist --optimize-autoloader
+           export HOME=/tmp
+           composer install --no-interaction --prefer-dist --optimize-autoloader
+
         
       - name: Get latest code 
         working-directory: /www/wwwroot/api.primesox.io
