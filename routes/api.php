@@ -38,7 +38,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::auto('/auth', AuthController::class);
+Route::post('/auth/register', [AuthController::class,'postRegister']);
+Route::post('/auth/login', [AuthController::class,'postLogin'])->name('login');
 
 // Admin Routes
 Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function () {

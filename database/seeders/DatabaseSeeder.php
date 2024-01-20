@@ -19,6 +19,7 @@ class DatabaseSeeder extends Seeder
             SettingsSeeder::class,
             SocialMediaSeeder::class,
             AnalyticSeeder::class,
+            SeoSeeder::class,
         ]);
         // \App\Models\User::factory(10)->create();
 
