@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\SubCategoryController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\UseCaseController;
 use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -73,6 +74,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
         'partners' => PartnerController::class,
         'coupons' => CouponController::class,
         'site_managers' => SiteManagerController::class,
+        'use_cases' => UseCaseController::class,
     ]);
 
     Route::post('categoryUpdate/{category}', [CategoryController::class, 'categoryUpdate']);
@@ -81,6 +83,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
     Route::post('testimonialUpdate/{testimonial}', [TestimonialController::class, 'testimonialUpdate']);
     Route::post('blogUpdate/{blog}', [BlogController::class, 'blogUpdate']);
     Route::post('partnerUpdate/{partner}', [PartnerController::class, 'partnerUpdate']);
+    Route::post('useCaseUpdate/{useCase}', [UseCaseController::class, 'useCaseUpdate']);
 
     Route::get('/show', [AdminController::class, 'show']);
     Route::get('/me', [AdminController::class, 'me']);
