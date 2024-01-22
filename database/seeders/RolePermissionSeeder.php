@@ -19,6 +19,6 @@ class RolePermissionSeeder extends Seeder
 
         $role = Role::create(['name' => 'admin']);
         $role = Role::create(['name' => 'client']);
-        // $role = Role::create(['name' => 'owner']);
+        $role = Role::create(['name' => 'reseller']);
     }
 }

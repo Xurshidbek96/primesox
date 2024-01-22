@@ -26,5 +26,39 @@ class SettingsSeeder extends Seeder
             'contact_ru' => 'Test',
             'contact_en' => 'Test',
         ]) ;
+
+        DB::table('social_medias')->insert([
+            'youtube' => 'not available',
+            'telegram' => 'not available',
+            'vk' => 'not available',
+            'twitter' => 'not available',
+            'tiktok' => 'not available',
+            'facebook' => 'not available',
+            'yandex_dzen' => 'not available',
+        ]) ;
+
+        DB::table('analytics')->insert([
+            'google_analytic' => 'not available',
+            'bin_analytic' => 'not available',
+            'yandex_analytic' => 'not available'
+        ]) ;
+
+        // DB::table('documents')->insert([
+        //     'youtube' => 'not available',
+        //     'telegram' => 'not available',
+        //     'vk' => 'not available',
+        //     'twitter' => 'not available',
+        //     'tiktok' => 'not available',
+        //     'facebook' => 'not available',
+        //     'yandex_dzen' => 'not available',
+        // ]) ;
+
+        DB::table('seo')->insert([
+            'title_ru' => 'not available',
+            'title_en' => 'not available',
+            'keywords' => 'not available',
+            'description_ru' => 'not available',
+            'description_en' => 'not available'
+        ]) ;
     }
 }
