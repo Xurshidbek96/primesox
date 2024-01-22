@@ -27,6 +27,7 @@ class PostResource extends JsonResource
             'url_slug' => $this->url_slug ,
             'disable_comments' => $this->disable_comments,
             'featured' => $this->featured,
+            'target_loacation' => $this->target_loacation,
             'status' => $this->status,
             'how_to_use' => $this->how_to_use,
             'photo' => $this->photo,

@@ -22,6 +22,7 @@ use App\Http\Controllers\Admin\SubCategoryController;
 use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\AdminController;
+use App\Http\Controllers\Admin\FilterController;
 use App\Http\Controllers\Admin\UseCaseController;
 use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Http\Request;
@@ -48,6 +49,7 @@ Route::post('/auth/login', [AuthController::class,'postLogin']);
 // Admin Routes
 Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function () {
     Route::auto('/client', ClientController::class);
+    Route::auto('/filter', FilterController::class);
 
     //settings api
     Route::prefix('settings')->group(function () {

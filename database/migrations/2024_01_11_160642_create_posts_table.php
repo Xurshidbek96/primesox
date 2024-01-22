@@ -22,6 +22,7 @@ return new class extends Migration
             $table->text('except_ru')->nullable();
             $table->text('except_en')->nullable();
             $table->string('url_slug')->nullable();
+            $table->string('target_location')->nullable();
             $table->string('status')->nullable();
             $table->integer('disable_comments')->nullable();
             $table->integer('featured')->nullable();

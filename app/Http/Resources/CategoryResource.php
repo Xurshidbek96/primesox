@@ -17,6 +17,8 @@ class CategoryResource extends JsonResource
         return [
             'id' => $this->id,
             'slug' => $this->slug,
+            'name_ru' => $this->name_ru,
+            'name_en' => $this->name_en,
             'description_ru' => $this->description_ru,
             'description_en' => $this->description_en,
             'except_ru' => $this->except_ru,
@@ -24,15 +26,11 @@ class CategoryResource extends JsonResource
             'status' => $this->status,
             'popular_category' => $this->popular_category,
             'popular_asist' => $this->popular_asist,
-            'how_to_use' => $this->how_to_use,
             'photo' => $this->photo,
             'icon' => $this->icon,
-            'seo_title' => $this->seo_title,
-            'seo_description' => $this->seo_description,
-            'seo_keywords' => $this->seo_keywords,
-            'seo_tag' => $this->seo_tag,
             'created_at' => $this->created_at,
             'sub_categories' => SubCategoryResource::collection($this->sub_categories),
+            'posts' => PostResource::collection($this->posts),
         ];
     }
 }

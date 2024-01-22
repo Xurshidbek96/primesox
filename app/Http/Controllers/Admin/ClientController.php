@@ -60,4 +60,18 @@ class ClientController extends Controller
         return $this->checkData($data);
     }
 
+    public function postblockAccount(Request $request, $id){
+        $request->validate([
+            'block_account' => 'required|numeric'
+        ]);
+
+        // return $request ;
+
+        $data = User::find($id)->update([
+            'block_account' => $request->block_account
+        ]);
+
+        return $this->checkData($data) ;
+    }
+
 }

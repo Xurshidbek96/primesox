@@ -14,6 +14,8 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string('slug')->nullable();
+            $table->string('name_ru')->nullable();
+            $table->string('name_en')->nullable();
             $table->text('description_ru')->nullable();
             $table->text('description_en')->nullable();
             $table->text('except_ru')->nullable();
@@ -21,14 +23,14 @@ return new class extends Migration
             $table->string('status')->nullable();
             $table->integer('popular_category')->nullable();
             $table->integer('popular_asist')->nullable();
-            $table->string('how_to_use')->nullable();
+            
             $table->string('photo')->nullable();
             $table->string('icon')->nullable();
 
-            $table->string('seo_title')->nullable();
-            $table->string('seo_description')->nullable();
-            $table->string('seo_keywords')->nullable();
-            $table->string('seo_tag')->nullable();
+            // $table->string('seo_title')->nullable();
+            // $table->string('seo_description')->nullable();
+            // $table->string('seo_keywords')->nullable();
+            // $table->string('seo_tag')->nullable();
             $table->timestamps();
         });
     }
