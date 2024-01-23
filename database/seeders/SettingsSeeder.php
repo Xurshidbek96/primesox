@@ -43,15 +43,18 @@ class SettingsSeeder extends Seeder
             'yandex_analytic' => 'not available'
         ]) ;
 
-        // DB::table('documents')->insert([
-        //     'terms_ru' => 'not available',
-        //     'telegram' => 'not available',
-        //     'vk' => 'not available',
-        //     'twitter' => 'not available',
-        //     'tiktok' => 'not available',
-        //     'facebook' => 'not available',
-        //     'yandex_dzen' => 'not available',
-        // ]) ;
+        DB::table('documents')->insert([
+            'terms_ru' => 'not available',
+            'terms_en' => 'not available',
+            'privacy_policy_ru' => 'not available',
+            'privacy_policy_en' => 'not available',
+            'cookie_policy_ru' => 'not available',
+            'cookie_policy_en' => 'not available',
+            'cancellation_policy_ru' => 'not available',
+            'cancellation_policy_en' => 'not available',
+            'service_level_ru' => 'not available',
+            'service_level_en' => 'not available',
+        ]) ;
 
         DB::table('seo')->insert([
             'title_ru' => 'not available',

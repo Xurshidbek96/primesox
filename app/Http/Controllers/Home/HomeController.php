@@ -45,4 +45,8 @@ class HomeController extends Controller
         $data = Faq::latest()->get() ;
         return $this->checkData($data) ; 
      }
+
+     public function createOrder(Request $request){
+      return $request ;
+     }
 }

@@ -25,6 +25,7 @@ use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\FilterController;
 use App\Http\Controllers\Admin\UseCaseController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Cabinet\ProfileController;
 use App\Http\Controllers\Home\HomeController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -95,9 +96,15 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
     Route::delete('/deleteAdmin/{id}', [AdminController::class, 'deleteAdmin']);
 });
 
+// Cabinet Routes
+Route::prefix('cabinet')->middleware(['auth:sanctum'])->group(function(){
+    Route::auto('profile', ProfileController::class) ;
+});
+
 // Home Routes 
 
 Route::auto('home', HomeController::class) ;
+Route::post('/createOrder', [HomeController::class, 'createOrder'])->middleware('auth:sanctum');
 
 Route::get('/artisan/{name}', function ($name) {
     \Artisan::call($name);
