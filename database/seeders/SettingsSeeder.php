@@ -44,7 +44,7 @@ class SettingsSeeder extends Seeder
         ]) ;
 
         // DB::table('documents')->insert([
-        //     'youtube' => 'not available',
+        //     'terms_ru' => 'not available',
         //     'telegram' => 'not available',
         //     'vk' => 'not available',
         //     'twitter' => 'not available',
