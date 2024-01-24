@@ -11,4 +11,6 @@ class Plan extends Model
     protected $guarded = [] ;
 
     public function coupons(){ return $this->hasMany(Coupon::class) ; }
+
+    public function orders(){ return $this->hasMany(Order::class) ; }
 }
