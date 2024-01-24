@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Cabinet;
 
 use App\Http\Controllers\Controller;
+use App\Http\Resources\OrderResource;
+use App\Models\Order;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rules;
@@ -22,9 +24,7 @@ class ProfileController extends Controller
 
     public function postUpdatePassword(Request $request){
         $user =  $this->user() ;
-
         $validated = $request->validateWithBag('updatePassword', [
-            // 'current_password' => ['required', 'current_password'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
@@ -40,6 +40,13 @@ class ProfileController extends Controller
         $data =  $this->user()->update([
             'telegram' => $request->telegram,
         ]);
+        return $this->checkData($data) ;
+    }
+
+    public function getMyOrders(){
+        $data['total'] = Order::where('user_id', $this->user()->id)->count() ;
+        $data['orders'] = OrderResource::collection(Order::where('user_id', $this->user()->id)->latest()->get());
+
         return $this->checkData($data) ;
     }
 }

@@ -23,6 +23,7 @@ use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\FilterController;
+use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\UseCaseController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Cabinet\ProfileController;
@@ -57,6 +58,7 @@ Route::post('/payment/webhook/enot', [WebhookController::class, 'enot']);
 Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function () {
     Route::auto('/client', ClientController::class);
     Route::auto('/filter', FilterController::class);
+    Route::auto('/order', OrderController::class);
 
     //settings api
     Route::prefix('settings')->group(function () {
