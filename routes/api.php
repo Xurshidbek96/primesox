@@ -51,8 +51,8 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::post('/auth/register', [AuthController::class, 'postRegister']);
 Route::post('/auth/login', [AuthController::class, 'postLogin']);
 
-Route::post('/payment/webhook/cryptomus', [WebhookController::class, 'cryptomus']);
-Route::post('/payment/webhook/enot', [WebhookController::class, 'enot']);
+Route::post('/payment/callback/cryptomus', [WebhookController::class, 'cryptomus']);
+Route::post('/payment/callback/enot', [WebhookController::class, 'enot']);
 
 // Admin Routes
 Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function () {
