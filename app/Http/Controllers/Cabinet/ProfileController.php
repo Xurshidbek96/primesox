@@ -22,9 +22,7 @@ class ProfileController extends Controller
 
     public function postUpdatePassword(Request $request){
         $user =  $this->user() ;
-
         $validated = $request->validateWithBag('updatePassword', [
-            // 'current_password' => ['required', 'current_password'],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
         ]);
 
