@@ -15,9 +15,8 @@ return new class extends Migration
             $table->id();
             $table->integer('user_id')->index();
             $table->integer('plan_id')->index();
-            $table->string('status')->default('waiting');
-            $table->date('creation')->nullable();
-            $table->date('expiration')->nullable();
+            $table->string('status')->default('waiting')->comment('waiting,paid,reject');
+            $table->date('expire_date')->nullable();
             $table->timestamps();
         });
     }

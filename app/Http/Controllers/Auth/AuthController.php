@@ -8,29 +8,46 @@ use Illuminate\Http\Request;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
 
 class AuthController extends BaseController
 {
+    public function refGenerate($strlen = 8)
+    {
+        $rand = range('a', 'z');
+        shuffle($rand);
+        $string = implode($rand);
+        return substr($string, 0, $strlen);
+    }
     public function postRegister(Request $request)
     {
         $validator = Validator::make($request->all(), [
             'name' => 'required',
-            'email' => 'required|email',
+            'email' => 'required|email|unique:users',
             'password' => 'required',
             'confirm_password' => 'required|same:password',
         ]);
 
-        if($validator->fails()){
+        if ($validator->fails()) {
             return $this->sendError('Validation Error.', $validator->errors());
         }
 
         $input = $request->all();
         $input['password'] = bcrypt($input['password']);
+        $input['ref_id'] = $this->refGenerate();
         $user = User::create($input);
         $user->assignRole([3]);
-        $success['token'] =  $user->createToken('MyApp')->plainTextToken;
-        $success['name'] =  $user->name;
-        $success['role'] = $user->roles[0]['name'] ;
+        $success['token'] = $user->createToken('MyApp')->plainTextToken;
+        $success['name'] = $user->name;
+        $success['role'] = $user->roles[0]['name'];
+
+        if (isset($input['referal'])) {
+            $check = DB::table('users')->where('ref_id', $input['referal']);
+            if ($check->count() > 0){
+                DB::update("update users set refs = refs + 1 where ref_id=?", [$input['referal']]);
+                DB::insert("insert into referal_history set user_id = ?, ref_id = ?", [$success['role'],$check->first()['id']]);
+            }
+        }
 
         return $this->sendResponse($success, 'User register successfully.');
     }
@@ -41,7 +58,7 @@ class AuthController extends BaseController
 
         if ($attemp) {
             $user = Auth::user();
-            $user['role'] = $user->roles[0]['name'] ;
+            $user['role'] = $user->roles[0]['name'];
 
             return response()->json([
                 'success' => true,
@@ -50,9 +67,11 @@ class AuthController extends BaseController
                 'token_type' => 'Bearer',
                 'user' => $user
             ]);
-        }
-        else {
+        } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised', 'request' => $attemp]);
         }
     }
+
+
+
 }

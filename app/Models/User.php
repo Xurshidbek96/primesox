@@ -27,6 +27,7 @@ class User extends Authenticatable
         'surname',
         'balance',
         'refs',
+        'ref_id',
         'gender',
         'email',
         'password',

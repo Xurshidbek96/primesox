@@ -19,7 +19,8 @@ return new class extends Migration
             $table->string('status')->nullable();
             $table->string('type')->nullable();
             $table->integer('balance')->nullable();
-            $table->integer('refs')->nullable();
+            $table->integer('refs')->default(0);
+            $table->string('ref_id')->nullable()->unique();
             $table->string('gander')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();

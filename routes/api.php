@@ -26,7 +26,9 @@ use App\Http\Controllers\Admin\FilterController;
 use App\Http\Controllers\Admin\UseCaseController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Cabinet\ProfileController;
+use App\Http\Controllers\Cabinet\ProxyController;
 use App\Http\Controllers\Home\HomeController;
+use App\Http\Controllers\Payments\WebhookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -45,8 +47,11 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::post('/auth/register', [AuthController::class,'postRegister']);
-Route::post('/auth/login', [AuthController::class,'postLogin']);
+Route::post('/auth/register', [AuthController::class, 'postRegister']);
+Route::post('/auth/login', [AuthController::class, 'postLogin']);
+
+Route::post('/payment/webhook/cryptomus', [WebhookController::class, 'cryptomus']);
+Route::post('/payment/webhook/enot', [WebhookController::class, 'enot']);
 
 // Admin Routes
 Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function () {
@@ -97,13 +102,14 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
 });
 
 // Cabinet Routes
-Route::prefix('cabinet')->middleware(['auth:sanctum'])->group(function(){
-    Route::auto('profile', ProfileController::class) ;
+Route::prefix('cabinet')->middleware(['auth:sanctum'])->group(function () {
+    Route::auto('profile', ProfileController::class);
+    Route::auto('proxy', ProxyController::class);
 });
 
 // Home Routes 
 
-Route::auto('home', HomeController::class) ;
+Route::auto('home', HomeController::class);
 Route::post('/createOrder', [HomeController::class, 'createOrder'])->middleware('auth:sanctum');
 
 Route::get('/artisan/{name}', function ($name) {
