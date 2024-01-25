@@ -27,8 +27,8 @@ use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ResellerController;
 use App\Http\Controllers\Admin\UseCaseController;
 use App\Http\Controllers\Auth\AuthController;
+use App\Http\Controllers\Cabinet\BuyProxyController;
 use App\Http\Controllers\Cabinet\ProfileController;
-use App\Http\Controllers\Cabinet\ProxyController;
 use App\Http\Controllers\Cabinet\ReferalController;
 use App\Http\Controllers\Home\HomeController;
 use App\Http\Controllers\Payments\WebhookController;
@@ -110,7 +110,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
 // Cabinet Routes
 Route::prefix('cabinet')->middleware(['auth:sanctum'])->group(function () {
     Route::auto('profile', ProfileController::class);
-    Route::auto('proxy', ProxyController::class);
+    Route::auto('proxy', BuyProxyController::class);
     Route::auto('referal', ReferalController::class);
 });
 
