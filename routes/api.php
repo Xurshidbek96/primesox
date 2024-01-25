@@ -108,10 +108,10 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
 });
 
 // Cabinet Routes
-Route::prefix('cabinet')->middleware(['auth:sanctum'])->group(function () {
+Route::prefix('user-cabinet')->middleware(['auth:sanctum'])->group(function () {
     Route::auto('profile', ProfileController::class);
     Route::auto('proxy', BuyProxyController::class);
-    Route::auto('user-referal', ReferalController::class);
+    Route::auto('referal', ReferalController::class);
 });
 
 // Home Routes 
