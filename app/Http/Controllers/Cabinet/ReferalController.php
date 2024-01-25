@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Validator;
 
 class ReferalController extends Controller
 {
-    
     public function getInfo(Request $request)
     {
         $userInfo = $request->user();
