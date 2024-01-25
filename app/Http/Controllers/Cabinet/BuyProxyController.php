@@ -14,7 +14,7 @@ class BuyProxyController extends Controller
         $requestData = $request->only(['type']);
         $validator = Validator::make($requestData, [
             'type' => 'required|in:dinamic,static',
-            
+
         ]);
         if ($validator->fails()) {
             if (!empty($validator->errors())) {
@@ -23,7 +23,12 @@ class BuyProxyController extends Controller
                 return response()->json($response);
             }
         }
+        //Sotib olish api methodlari
 
-        return true;
+
+        //
+        $response['status'] = true;
+        $response['data'] = [];
+        return $response;
     }
 }
