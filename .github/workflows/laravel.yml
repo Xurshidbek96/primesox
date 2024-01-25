@@ -29,6 +29,7 @@ jobs:
         run: |
           export HOME=/tmp
           git config --global --add safe.directory /www/wwwroot/api.primesox.io
+          composer update
           git pull origin main
 
       - name: Migrate database
