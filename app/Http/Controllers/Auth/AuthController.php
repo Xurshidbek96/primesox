@@ -44,7 +44,7 @@ class AuthController extends BaseController
         if (isset($input['referal'])) {
             $check = DB::table('users')->where('ref_id', $input['referal']);
             if ($check->count() > 0){
-                DB::update("update users set refs = refs + 1 where ref_id=?", [$input['referal']]);
+                DB::update("update users set refs = refs + 1, balance = balance + 10, ref_amount = ref_amount + 10 where ref_id = ?", [$input['referal']]);
                 DB::insert("insert into referal_history set user_id = ?, ref_id = ?", [$success['role'],$check->first()['id']]);
             }
         }

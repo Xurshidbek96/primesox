@@ -35,6 +35,20 @@ class ProfileController extends Controller
         return $this->checkData($data) ;
     }
 
+
+    public function postUpdateEmail(Request $request){
+        $user =  $this->user() ;
+        $validated = $request->validateWithBag('updateEmail', [
+            'email' => 'required|email|unique:users'
+        ]);
+
+        $data =  $user->update([
+            'email' =>$validated['email']
+        ]);
+
+        return $this->checkData($data) ;
+    }
+
     public function postUpdateTelegram(Request $request){
         $request->validate(['telegram' => 'required']);
         $data =  $this->user()->update([

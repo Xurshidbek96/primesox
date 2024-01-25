@@ -28,6 +28,7 @@ use App\Http\Controllers\Admin\UseCaseController;
 use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Cabinet\ProfileController;
 use App\Http\Controllers\Cabinet\ProxyController;
+use App\Http\Controllers\Cabinet\ReferalController;
 use App\Http\Controllers\Home\HomeController;
 use App\Http\Controllers\Payments\WebhookController;
 use Illuminate\Http\Request;
@@ -51,6 +52,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 Route::post('/auth/register', [AuthController::class, 'postRegister']);
 Route::post('/auth/login', [AuthController::class, 'postLogin']);
 
+//payments webhook urls
 Route::post('/payment/callback/cryptomus', [WebhookController::class, 'cryptomus']);
 Route::post('/payment/callback/enot', [WebhookController::class, 'enot']);
 
@@ -107,6 +109,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
 Route::prefix('cabinet')->middleware(['auth:sanctum'])->group(function () {
     Route::auto('profile', ProfileController::class);
     Route::auto('proxy', ProxyController::class);
+    Route::auto('referal', ReferalController::class);
 });
 
 // Home Routes 

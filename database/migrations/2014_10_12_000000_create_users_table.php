@@ -18,9 +18,10 @@ return new class extends Migration
             $table->string('telegram')->nullable();
             $table->string('status')->nullable();
             $table->string('type')->nullable();
-            $table->integer('balance')->nullable();
+            $table->decimal('balance')->default(0);
             $table->integer('refs')->default(0);
             $table->string('ref_id')->nullable()->unique();
+            $table->decimal('ref_amount')->default(0);
             $table->string('gander')->nullable();
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
