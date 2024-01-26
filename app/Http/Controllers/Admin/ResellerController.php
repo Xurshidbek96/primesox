@@ -46,4 +46,16 @@ class ResellerController extends Controller
         $data = User::find($id) ;
         return $this->checkData($data) ;
     }
+
+    public function putEdit(Request $request, $id){
+        $data = User::find($id)->update($request->all()) ;
+
+        return $this->checkData($data) ;
+    }
+
+    public function deleteDelete(Request $request, $id){
+        $data = User::find($id)->update($request->all()) ;
+
+        return $this->checkData($data) ;
+    }
 }
