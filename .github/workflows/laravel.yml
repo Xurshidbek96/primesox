@@ -31,6 +31,7 @@ jobs:
           git config --global --add safe.directory /www/wwwroot/api.primesox.io
           git config --global user.email "rrizayev646@gmail.com"
           git config --global user.name "Rizayev Ruslan"
+          git stash
           git pull origin main
 
       - name: Migrate database
