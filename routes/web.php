@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Auth\AuthController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -20,3 +21,10 @@ Route::get('/', function () {
 Route::get('/login', function () {
     print("Unauthorized");
 })->name('login');
+
+
+Route::get('/google/auth/redirect', [AuthController::class, 'redirectToProvider'])
+    ->name('google.login');
+
+Route::get('/auth/google/callback', [AuthController::class, 'googleCallback'])
+    ->name('google.login.callback');
