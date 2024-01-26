@@ -24,6 +24,7 @@ return new class extends Migration
             $table->decimal('ref_amount')->default(0);
             $table->string('gander')->nullable();
             $table->string('email')->unique();
+            $table->string('api_key')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->integer('block_account')->nullable();

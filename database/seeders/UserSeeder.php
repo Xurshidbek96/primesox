@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Str;
 
 class UserSeeder extends Seeder
 {
@@ -20,6 +21,7 @@ class UserSeeder extends Seeder
             'surname' => 'Admin',
             'status' =>'active' ,
             'email' => 'SuperAdmin@gmail.com',
+            'api_key' => Str::random(16),
             'password' => Hash::make('admin12345'),
         ]);
         $user->assignRole([1]);
@@ -30,6 +32,7 @@ class UserSeeder extends Seeder
             'surname' => 'Admin 2',
             'status' =>'active' ,
             'email' => 'Admin@gmail.com',
+            'api_key' => Str::random(16),
             'password' => Hash::make('admin12345'),
         ]);
         $user->assignRole([2]);
@@ -41,6 +44,7 @@ class UserSeeder extends Seeder
             'surname' => 'Userov2',
             'status' =>'active' ,
             'email' => 'user1@gmail.com',
+            'api_key' => Str::random(16),
             'password' => Hash::make('client12345'),
         ]);
         $user->assignRole([3]);
@@ -51,6 +55,7 @@ class UserSeeder extends Seeder
             'surname' => 'Userov2',
             'status' =>'active' ,
             'email' => 'user2@gmail.com',
+            'api_key' => Str::random(16),
             'password' => Hash::make('client12345'),
         ]);
         $user->assignRole([3]);

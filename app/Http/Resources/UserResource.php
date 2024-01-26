@@ -24,6 +24,7 @@ class UserResource extends JsonResource
             'balance' => $this->balance,
             'refs' => $this->refs,
             'email' => $this->email,
+            'api_key' => $this->api_key,
             'gender' => $this->gender,
             'created_at' => $this->created_at,
         ];

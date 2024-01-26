@@ -9,6 +9,7 @@ use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 
 class AuthController extends BaseController
 {
@@ -35,6 +36,7 @@ class AuthController extends BaseController
         $input = $request->all();
         $input['password'] = bcrypt($input['password']);
         $input['ref_id'] = $this->refGenerate();
+        $input['api_key'] = Str::random(16);
         $user = User::create($input);
         $user->assignRole([3]);
         $success['token'] = $user->createToken('MyApp')->plainTextToken;

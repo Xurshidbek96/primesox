@@ -32,6 +32,7 @@ class User extends Authenticatable
         'email',
         'password',
         'block_account',
+        'api_key',
     ];
 
     /**
