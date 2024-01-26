@@ -29,7 +29,7 @@ class MenuController extends Controller
         $validator = Validator::make($requestData, [
             'name_ru' => 'nullable|min:2',
             'name_en' => 'nullable|min:2',
-            'link' => 'nullable|min:10'
+            'link' => 'nullable|min:3'
         ]);
         if ($validator->fails()) {
             if (!empty($validator->errors())) {
