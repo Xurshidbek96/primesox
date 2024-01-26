@@ -15,27 +15,33 @@ class ProxyController extends Controller
 
         $curl = curl_init();
 
-        curl_setopt_array($curl, array(
-            CURLOPT_URL => $apiUrl,
-            CURLOPT_RETURNTRANSFER => true,
-            CURLOPT_ENCODING => '',
-            CURLOPT_MAXREDIRS => 10,
-            CURLOPT_TIMEOUT => 0,
-            CURLOPT_FOLLOWLOCATION => true,
-            CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
-            CURLOPT_CUSTOMREQUEST => $methodType,
-            CURLOPT_POSTFIELDS => json_encode($jsonData),
-            CURLOPT_HTTPHEADER => array(
-                'api-key: ' . env('PROXY_SERVICE_API_KEY', '8atjBcFKDwvTZCiV'),
-                'Content-Type: application/json'
-            ),
-        )
+        curl_setopt_array(
+            $curl,
+            array(
+                CURLOPT_URL => $apiUrl,
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_ENCODING => '',
+                CURLOPT_MAXREDIRS => 10,
+                CURLOPT_TIMEOUT => 0,
+                CURLOPT_FOLLOWLOCATION => true,
+                CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
+                CURLOPT_CUSTOMREQUEST => $methodType,
+                CURLOPT_POSTFIELDS => json_encode($jsonData),
+                CURLOPT_HTTPHEADER => array(
+                    'api-key: ' . env('PROXY_SERVICE_API_KEY', '8atjBcFKDwvTZCiV'),
+                    'Content-Type: application/json'
+                ),
+            )
         );
 
         $response = curl_exec($curl);
 
         curl_close($curl);
-        return $response;
+
+        if (curl_error($curl))
+            return false;
+
+        return json_decode($response, true);
     }
 
     /**

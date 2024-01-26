@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\Settings\BusinessInformationController;
 use App\Http\Controllers\Admin\Settings\CasesController;
 use App\Http\Controllers\Admin\Settings\DocumentController;
 use App\Http\Controllers\Admin\Settings\MenuController;
+use App\Http\Controllers\Home\MenuController as HomeMenuController;
 use App\Http\Controllers\Admin\Settings\SeoController;
 use App\Http\Controllers\Admin\Settings\SideMenuController;
 use App\Http\Controllers\Admin\Settings\SocialMediaController;
@@ -56,6 +57,9 @@ Route::post('/auth/login', [AuthController::class, 'postLogin']);
 //payments webhook urls
 Route::post('/payment/callback/cryptomus', [WebhookController::class, 'cryptomus']);
 Route::post('/payment/callback/enot', [WebhookController::class, 'enot']);
+
+//Publish
+Route::get('/home/menu/show', [HomeMenuController::class, 'show']);
 
 // Admin Routes
 Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function () {

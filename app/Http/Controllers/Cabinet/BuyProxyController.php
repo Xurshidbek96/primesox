@@ -24,11 +24,12 @@ class BuyProxyController extends Controller
             }
         }
         //Sotib olish api methodlari
-
+        $proxy = new ProxyController;
+        $result = $proxy->postStaticPackageKey();
 
         //
         $response['status'] = true;
-        $response['data'] = [];
+        $response['data'] = $result;
         return $response;
     }
 }
