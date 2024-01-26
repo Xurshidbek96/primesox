@@ -53,8 +53,8 @@ class ResellerController extends Controller
         return $this->checkData($data) ;
     }
 
-    public function deleteDelete(Request $request, $id){
-        $data = User::find($id)->update($request->all()) ;
+    public function deleteDelete($id){
+        $data = User::find($id)->delete() ;
 
         return $this->checkData($data) ;
     }
