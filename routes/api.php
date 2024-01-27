@@ -53,6 +53,7 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
 
 Route::post('/auth/register', [AuthController::class, 'postRegister']);
 Route::post('/auth/login', [AuthController::class, 'postLogin']);
+Route::post('/auth/googleReturnUser', [AuthController::class, 'googleReturnUser']);
 
 //payments webhook urls
 Route::post('/payment/callback/cryptomus', [WebhookController::class, 'cryptomus']);

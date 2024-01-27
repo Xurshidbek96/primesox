@@ -80,6 +80,17 @@ class AuthController extends BaseController
         return Socialite::driver('google')->redirect();
     }
 
+    public function googleReturnUser()
+    {
+        try {
+            $userInfo = Socialite::driver('google')->user();
+        } catch (\Exception $e) {
+            return "Not found".$e->getMessage();
+        }
+
+        return $userInfo ;
+    }
+
     public function googleCallback(Request $request)
     {
         try {
