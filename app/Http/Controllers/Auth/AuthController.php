@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Validation\Rules\Password;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Facades\Auth;
@@ -75,96 +76,42 @@ class AuthController extends BaseController
         }
     }
 
-    public function redirectToProvider()
+    public function byGoogle($access_token)
     {
-        return Socialite::driver('google')->redirect();
-    }
-
-    public function googleCheckUser(Request $request)
-    {
-        $user = User::where('email', $request->email)->first();
-
-        // dd($googleUser) ;
-
-        if (!$user) {
-            $user = User::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'password' => bcrypt(Str::random(8)),
-                'ref_id' => $this->refGenerate(),
-                'api_key' => Str::random(16),
-                // 'google_id' => $request->google_id,
-            ]);
-            $user->assignRole([3]);
-
-            return response()->json([
-                'success' => true,
-                'message' => 'User Login successfully',
-                'token' => $user->createToken('LaravelSanctumAuth')->plainTextToken,
-                'token_type' => 'Bearer',
-                'user' => $user
-            ]);
-        } else {
-            Auth::login($user);
-
-            return response()->json([
-                'success' => true,
-                'message' => 'User Login successfully',
-                'token' => $user->createToken('LaravelSanctumAuth')->plainTextToken,
-                'token_type' => 'Bearer',
-                'user' => $user
-            ]);
-        }
-    }
-
-    public function googleReturnUser()
-    {
-        try {
-            $userInfo = Socialite::driver('google')->user();
-        } catch (\Exception $e) {
-            return "Not found".$e->getMessage();
-        }
-
-        return $userInfo ;
-    }
-
-    public function googleCallback(Request $request)
-    {
-        try {
-            $userInfo = Socialite::driver('google')->user();
-        } catch (\Exception $e) {
-            return "Not found".$e->getMessage();
-        }
-        $user = DB::table('users')->where('email', $userInfo->email);
+        if (!$access_token)
+            return response()->json(['status' => false, 'message' => "Unauthorised"]);
+        $requestData = Http::withHeaders([
+            'Authorization' => 'Bearer ' . $access_token,
+        ])->get('https://www.googleapis.com/oauth2/v3/userinfo');
+        $response = $requestData->json();
+        if (!$response->email)
+            return response()->json(['status' => false, 'message' => "Unauthorised"]);
+        $user = DB::table('users')->where('email', $response->email);
         if ($user->count() == 0) {
             $input['password'] = bcrypt(Str::random(8));
-            $input['email'] = $userInfo->email;
+            $input['email'] = $response->email;
             $input['ref_id'] = $this->refGenerate();
             $input['api_key'] = Str::random(16);
             $user = User::create($input);
             $user->assignRole([3]);
-            $success['token'] = $user->createToken('MyApp')->plainTextToken;
-            $success['name'] = $userInfo->name;
+            $success['token'] = $user->createToken('Google0Auth')->plainTextToken;
+            $success['name'] = $response->given_name . ' ' . $response->family_name;
             $success['role'] = $user->roles[0]['name'];
-            return $this->sendResponse($success, 'User register successfully.');
+            $success['token_type'] = 'Bearer';
+            $success['message'] = 'User register successfully.';
+            $success['status'] = true;
+            return response()->json($success);
         }
 
-        $attemp = Auth::attempt(['email' => $userInfo->email, 'password' => $userInfo->password]);
+        Auth::login($user->first());
 
-        if ($attemp) {
-            $user = Auth::user();
-            $user['role'] = $user->roles[0]['name'];
-
-            return response()->json([
-                'success' => true,
-                'message' => 'User Login successfully',
-                'token' => $user->createToken('LaravelSanctumAuth')->plainTextToken,
-                'token_type' => 'Bearer',
-                'user' => $user
-            ]);
-        } else {
-            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised', 'request' => $attemp]);
-        }
+        return response()->json([
+            'status' => true,
+            'message' => 'User Login successfully',
+            'token' => $user->createToken('Google0Auth')->plainTextToken,
+            'token_type' => 'Bearer',
+            'user' => $user
+        ]);
     }
 
 }

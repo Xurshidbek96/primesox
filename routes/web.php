@@ -22,10 +22,4 @@ Route::get('/login', function () {
     print("Unauthorized");
 })->name('login');
 
-
-Route::get('/google/auth/redirect', [AuthController::class, 'redirectToProvider'])
-    ->name('google.login');
-
-Route::get('/google/auth/callback', [AuthController::class, 'googleCallback'])
-    ->name('google.login.callback');
-Route::get('/auth/googleReturnUser', [AuthController::class, 'googleReturnUser']);
+Route::post('/auth/byGoogle', [AuthController::class, 'byGoogle']);
