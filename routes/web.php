@@ -26,5 +26,5 @@ Route::get('/login', function () {
 Route::get('/google/auth/redirect', [AuthController::class, 'redirectToProvider'])
     ->name('google.login');
 
-Route::get('/auth/google/callback', [AuthController::class, 'googleCallback'])
+Route::get('/google/auth/callback', [AuthController::class, 'googleCallback'])
     ->name('google.login.callback');
