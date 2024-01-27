@@ -76,10 +76,11 @@ class AuthController extends BaseController
         }
     }
 
-    public function byGoogle($access_token)
+    public function postByGoogle(Request $request)
     {
-        if (!$access_token)
+        if (!$request->access_token)
             return response()->json(['status' => false, 'message' => "Unauthorised"]);
+        $access_token = $request->access_token;
         $requestData = Http::withHeaders([
             'Authorization' => 'Bearer ' . $access_token,
         ])->get('https://www.googleapis.com/oauth2/v3/userinfo');

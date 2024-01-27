@@ -21,5 +21,3 @@ Route::get('/', function () {
 Route::get('/login', function () {
     print("Unauthorized");
 })->name('login');
-
-Route::post('/auth/byGoogle', [AuthController::class, 'byGoogle']);
