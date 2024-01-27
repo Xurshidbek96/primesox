@@ -85,7 +85,7 @@ class AuthController extends BaseController
         try {
             $userInfo = Socialite::driver('google')->user();
         } catch (\Exception $e) {
-            return "Not found";
+            return "Not found".$e->getMessage();
         }
         $user = DB::table('users')->where('email', $userInfo->email);
         if ($user->count() == 0) {
