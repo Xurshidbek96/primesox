@@ -101,7 +101,7 @@ class AuthController extends BaseController
             return $this->sendResponse($success, 'User register successfully.');
         }
 
-        $attemp = Auth::attempt(['email' => $userInfo->email]);
+        $attemp = Auth::attempt(['email' => $userInfo->email, 'password' => $userInfo->password]);
 
         if ($attemp) {
             $user = Auth::user();
