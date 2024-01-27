@@ -60,6 +60,7 @@ Route::post('/payment/callback/enot', [WebhookController::class, 'enot']);
 
 //Publish
 Route::get('/home/menu/show', [HomeMenuController::class, 'show']);
+Route::get('/documents/show/{id}', [DocumentController::class, 'getShow']);
 
 // Admin Routes
 Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->name('admin.')->group(function () {

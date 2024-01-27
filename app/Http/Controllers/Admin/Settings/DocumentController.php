@@ -14,16 +14,17 @@ class DocumentController extends Controller
      */
     public function getShow($id)
     {
-        $data = DB::table('documents')->where('id', $id)->first();
-
-        return $this->checkData($data);
+        $data = DB::table('documents')->where('id', $id);
+        if ($data->count() == 0)
+            return response()->json(['status' => false]);
+        return $this->checkData($data->first());
     }
 
 
     /**
      * Document update using {id}
      */
-    public function postUpdate(Request $request, $id=null)
+    public function postUpdate(Request $request, $id = null)
     {
         $requestData = $request->only(['terms_ru', 'privacy_policy_ru', 'cookie_policy_ru', 'cancellation_policy_ru', 'service_level_ru', 'terms_en', 'privacy_policy_en', 'cookie_policy_en', 'cancellation_policy_en', 'service_level_en']);
         $validator = Validator::make($requestData, [
