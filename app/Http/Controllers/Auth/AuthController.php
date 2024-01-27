@@ -80,6 +80,43 @@ class AuthController extends BaseController
         return Socialite::driver('google')->redirect();
     }
 
+    public function googleCheckUser(Request $request)
+    {
+        $user = User::where('email', $request->email)->first();
+
+        // dd($googleUser) ;
+
+        if (!$user) {
+            $user = User::create([
+                'name' => $request->name,
+                'email' => $request->email,
+                'password' => bcrypt(Str::random(8)),
+                'ref_id' => $this->refGenerate(),
+                'api_key' => Str::random(16),
+                // 'google_id' => $request->google_id,
+            ]);
+            $user->assignRole([3]);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'User Login successfully',
+                'token' => $user->createToken('LaravelSanctumAuth')->plainTextToken,
+                'token_type' => 'Bearer',
+                'user' => $user
+            ]);
+        } else {
+            Auth::login($user);
+
+            return response()->json([
+                'success' => true,
+                'message' => 'User Login successfully',
+                'token' => $user->createToken('LaravelSanctumAuth')->plainTextToken,
+                'token_type' => 'Bearer',
+                'user' => $user
+            ]);
+        }
+    }
+
     public function googleReturnUser()
     {
         try {
