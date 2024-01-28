@@ -88,10 +88,11 @@ class AuthController extends BaseController
         $response = json_decode($requestData);
         if (!$response->email)
             return response()->json(['status' => false, 'message' => "Unauthorised"]);
-        $user = DB::table('users')->where('email', $response->email);
-        if ($user->count() == 0) {
+        $user = DB::table('users')->where('email', $response->email)->first();
+        if (!$user) {
             $input['password'] = bcrypt(Str::random(8));
             $input['email'] = $response->email;
+            $input['name'] = $response->name;
             $input['ref_id'] = $this->refGenerate();
             $input['api_key'] = Str::random(16);
             $user = User::create($input);
@@ -104,16 +105,22 @@ class AuthController extends BaseController
             $success['status'] = true;
             return response()->json($success);
         }
+        $attemp = Auth::attempt(['email' => $request->email, 'password' => $request->password]);
 
-        Auth::login($user->first());
+        if ($attemp) {
+            $user = Auth::user();
+            $user['role'] = $user->roles[0]['name'];
 
-        return response()->json([
-            'status' => true,
-            'message' => 'User Login successfully',
-            'token' => $user->createToken('Google0Auth')->plainTextToken,
-            'token_type' => 'Bearer',
-            'user' => $user
-        ]);
+            return response()->json([
+                'success' => true,
+                'message' => 'User Login successfully',
+                'token' => $user->createToken('Google0Auth')->plainTextToken,
+                'token_type' => 'Bearer',
+                'user' => $user
+            ]);
+        }
+
+        
     }
 
 }
