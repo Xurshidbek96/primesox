@@ -4,15 +4,35 @@ namespace App\Http\Controllers\Home;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\BlogResource;
+use App\Http\Resources\PostResource;
 use App\Models\Blog;
+use App\Models\Category;
 use App\Models\Faq;
 use App\Models\Plan;
+use App\Models\Post;
+use App\Models\SubCategory;
 use App\Models\Testimonial;
 use App\Models\UseCase;
 use Illuminate\Http\Request;
 
 class HomeController extends Controller
 {
+   public function getCategories(){
+      $data = Category::latest()->get() ;
+      return $this->checkData($data) ; 
+   }
+   public function getSubCategories(){
+      $data = SubCategory::latest()->get() ;
+      return $this->checkData($data) ; 
+   }
+   public function getPosts(){
+      $data = Post::latest()->get() ;
+      return $this->checkData($data) ; 
+   }
+   public function getShowPost($id){
+      $data = new PostResource(Post::find($id)) ;
+      return $this->checkData($data) ; 
+   }
     public function getPlans(){
        $data = Plan::latest()->get() ;
        return $this->checkData($data) ; 
@@ -44,9 +64,5 @@ class HomeController extends Controller
      public function getfaqs(){
         $data = Faq::latest()->get() ;
         return $this->checkData($data) ; 
-     }
-
-     public function createOrder(Request $request){
-      return $request ;
      }
 }

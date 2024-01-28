@@ -32,6 +32,7 @@ use App\Http\Controllers\Cabinet\BuyProxyController;
 use App\Http\Controllers\Cabinet\ProfileController;
 use App\Http\Controllers\Cabinet\ReferalController;
 use App\Http\Controllers\Home\HomeController;
+use App\Http\Controllers\Home\SettingsController;
 use App\Http\Controllers\Payments\WebhookController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -59,6 +60,11 @@ Route::post('/auth/byGoogle', [AuthController::class, 'postByGoogle']);
 //payments webhook urls
 Route::post('/payment/callback/cryptomus', [WebhookController::class, 'cryptomus']);
 Route::post('/payment/callback/enot', [WebhookController::class, 'enot']);
+
+// Home Routes 
+
+Route::auto('home', HomeController::class);
+Route::get('settings/{table}', [SettingsController::class, 'settings']) ;
 
 //Publish
 Route::get('/home/menu/show', [HomeMenuController::class, 'show']);
@@ -120,11 +126,6 @@ Route::prefix('cabinet')->middleware(['auth:sanctum'])->group(function () {
     Route::auto('proxy', BuyProxyController::class);
     Route::auto('referal', ReferalController::class);
 });
-
-// Home Routes 
-
-Route::auto('home', HomeController::class);
-Route::post('/createOrder', [HomeController::class, 'createOrder'])->middleware('auth:sanctum');
 
 Route::get('/artisan/{name}', function ($name) {
     \Artisan::call($name);

@@ -16,6 +16,9 @@ class DatabaseSeeder extends Seeder
             RolePermissionSeeder::class,
             UserSeeder::class,
             TagSeeder::class,
+            CategorySeeder::class,
+            SubCategorySeeder::class,
+            PostSeeder::class,
             SettingsSeeder::class,
         ]);
         // \App\Models\User::factory(10)->create();
