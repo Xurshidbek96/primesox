@@ -105,19 +105,22 @@ class AuthController extends BaseController
             $success['status'] = true;
             return response()->json($success);
         }
-        $attemp = Auth::attempt(['email' => $request->email, 'password' => $request->password]);
 
-        if ($attemp) {
-            $user = Auth::user();
-            $user['role'] = $user->roles[0]['name'];
+        if($user) {
+            
+            $success = Auth::loginUsingId($user->id);
 
             return response()->json([
                 'success' => true,
                 'message' => 'User Login successfully',
-                'token' => $user->createToken('Google0Auth')->plainTextToken,
+                'token' => $success->createToken('Google0Auth')->plainTextToken,
                 'token_type' => 'Bearer',
-                'user' => $user
+                'role' =>  $success->roles[0]['name'],
+                'user' => $success
             ]);
+        }
+        else {
+            return $this->sendError('Unauthorised.', ['error' => 'Unauthorised']);
         }
 
         
