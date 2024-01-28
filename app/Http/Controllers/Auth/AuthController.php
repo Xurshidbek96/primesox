@@ -84,8 +84,9 @@ class AuthController extends BaseController
         $requestData = Http::withHeaders([
             'Authorization' => 'Bearer ' . $access_token,
         ])->get('https://www.googleapis.com/oauth2/v3/userinfo');
-        $response = $requestData->json();
-        if (!$response['email'])
+        // return $requestData ;
+        $response = json_decode($requestData);
+        if (!$response->email)
             return response()->json(['status' => false, 'message' => "Unauthorised"]);
         $user = DB::table('users')->where('email', $response->email);
         if ($user->count() == 0) {
