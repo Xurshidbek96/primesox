@@ -28,7 +28,7 @@ class ReferalController extends Controller
                 'currency' => "USDT"
             ],
             'my_balance' => $userInfo->balance,
-            'my_link' => "https://proxyma.io/" . $userInfo->ref_id,
+            'my_link' => "https://primesox.io/" . $userInfo->ref_id,
             'total' => $userData->count(),
             'data' => $userData->limit(100)->get()
         ];
