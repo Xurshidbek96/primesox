@@ -14,6 +14,7 @@ use App\Models\SubCategory;
 use App\Models\Testimonial;
 use App\Models\UseCase;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 
 class HomeController extends Controller
 {
@@ -64,5 +65,16 @@ class HomeController extends Controller
      public function getfaqs(){
         $data = Faq::latest()->get() ;
         return $this->checkData($data) ; 
+     }
+
+     public function postSendMessage(Request $request){
+
+      $request->validate([
+         'email' => 'email',
+      ]);
+      $requestData = $request->only('name', 'email', 'message');
+      $data = DB::table('messages')->insert($requestData) ;
+
+      return $this->checkData($data) ;
      }
 }

@@ -24,6 +24,7 @@ use App\Http\Controllers\Admin\TagController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\Admin\AdminController;
 use App\Http\Controllers\Admin\FilterController;
+use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\OrderController;
 use App\Http\Controllers\Admin\ResellerController;
 use App\Http\Controllers\Admin\UseCaseController;
@@ -76,6 +77,7 @@ Route::prefix('admin')->middleware(['auth:sanctum', 'role:SuperAdmin|admin'])->n
     Route::auto('/filter', FilterController::class);
     Route::auto('/order', OrderController::class);
     Route::auto('/reseller', ResellerController::class);
+    Route::auto('/message', MessageController::class);
 
     //settings api
     Route::prefix('settings')->group(function () {
