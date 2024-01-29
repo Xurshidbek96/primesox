@@ -28,8 +28,8 @@ class SubCategoryResource extends JsonResource
             'status' => $this->status,
             'photo' => $this->photo,
             'icon' => $this->icon,
-            
             'created_at' => $this->created_at,
+            'posts' => PostResource::collection($this->posts),
         ];
     }
 }

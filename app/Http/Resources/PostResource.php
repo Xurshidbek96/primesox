@@ -16,9 +16,9 @@ class PostResource extends JsonResource
     {
         return [
             'id' => $this->id,
-            'category_id' => $this->category->id,
-            'category_name_ru' => $this->category->name_ru,
-            'category_name_en' => $this->category->name_en,
+            'sub_category_id' => $this->sub_category->id,
+            'sub_category_name_ru' => $this->sub_category->name_ru,
+            'sub_category_name_en' => $this->sub_category->name_en,
             'title_ru' => $this->title_ru ,
             'title_en' => $this->title_en ,
             'slug' => $this->slug,

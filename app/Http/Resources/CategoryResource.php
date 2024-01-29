@@ -30,7 +30,6 @@ class CategoryResource extends JsonResource
             'icon' => $this->icon,
             'created_at' => $this->created_at,
             'sub_categories' => SubCategoryResource::collection($this->sub_categories),
-            'posts' => PostResource::collection($this->posts),
         ];
     }
 }
