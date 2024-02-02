@@ -209,7 +209,6 @@ class BuyProxyController extends Controller
             'country_code' => 'required|min:2|max:4',
             'region_name' => 'required|min:2|max:64',
             'city' => 'required|min:2|max:64'
-
         ]);
         if ($validator->fails()) {
             if (!empty($validator->errors())) {
@@ -220,11 +219,24 @@ class BuyProxyController extends Controller
         }
         //proxy buy apis
         $proxy = new ProxyController;
-        //$result = $proxy->postStaticPackageKey();
-
+        $result = $proxy->postCreateProxy([
+            'type' => $request->type,
+            'package_key' => $request->package_key,
+            'list_name' => $request->list_name,
+            'list_login' => $request->list_login,
+            'country_code' => $request->country_code,
+            'region_name' => $request->region_name,
+            'city' => $request->city
+        ]);
+        if ($result['result']['status'] !== 200) {
+            $response['status'] = false;
+            $response['message'] = $result['result']['message'];
+            $response['data'] = [];
+            return response()->json($response);
+        }
         //response
         $response['status'] = true;
-        $response['data'] = $request->all();
-        return $response;
+        $response['data'] = $result['result']['data'];
+        return response()->json($response);
     }
 }
