@@ -219,15 +219,30 @@ class BuyProxyController extends Controller
         }
         //proxy buy apis
         $proxy = new ProxyController;
-        $result = $proxy->postCreateProxy([
-            'type' => $request->type,
-            'package_key' => $request->package_key,
-            'list_name' => $request->list_name,
-            'list_login' => $request->list_login,
-            'country_code' => $request->country_code,
-            'region_name' => $request->region_name,
-            'city' => $request->city
-        ]);
+        $type = $request->type;
+        if ($type == "dinamic") {
+            $result = $proxy->postCreateProxy([
+                'type' => $request->type,
+                'package_key' => $request->package_key,
+                'list_name' => $request->list_name,
+                'list_login' => $request->list_login,
+                'country_code' => $request->country_code,
+                'region_name' => $request->region_name,
+                'city' => $request->city
+            ]);
+        } elseif ($type == "static") {
+            $result = $proxy->postStaticCreateProxy([
+                'type' => $request->type,
+                'package_key' => $request->package_key,
+                'list_name' => $request->list_name,
+                'list_login' => $request->list_login,
+                'country_code' => $request->country_code,
+                'region_name' => $request->region_name,
+                'city' => $request->city
+            ]);
+        } else {
+            //mobile logic
+        }
         if ($result['result']['status'] !== 200) {
             $response['status'] = false;
             $response['message'] = $result['result']['message'];
