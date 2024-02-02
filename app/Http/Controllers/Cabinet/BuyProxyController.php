@@ -186,15 +186,29 @@ class BuyProxyController extends Controller
                 $list = [];
                 break;
         }
+        if (isset($list['traffic'])) {
+            $limit = $list['traffic']['limit'];
+            $used = $list['traffic']['usage'];
+            $percent = 0;
+            if ($used !== 0)
+                $percent = round($limit / $used * 100);
+            $list['traffic']['percent'] = $percent;
+        }
         return response()->json(['status' => true, 'data' => $list]);
     }
 
 
     public function postBuy(Request $request)
     {
-        $requestData = $request->only(['type']);
+        $requestData = $request->only(['type', 'package_key', 'list_name', 'list_login', 'country_code', 'region_name', 'city']);
         $validator = Validator::make($requestData, [
             'type' => 'required|in:dinamic,static',
+            'package_key' => 'required|min:2|max:64',
+            'list_name' => 'required|min:2|max:64',
+            'list_login' => 'required|min:2|max:64',
+            'country_code' => 'required|min:2|max:4',
+            'region_name' => 'required|min:2|max:64',
+            'city' => 'required|min:2|max:64'
 
         ]);
         if ($validator->fails()) {
@@ -206,11 +220,11 @@ class BuyProxyController extends Controller
         }
         //proxy buy apis
         $proxy = new ProxyController;
-        $result = $proxy->postStaticPackageKey();
+        //$result = $proxy->postStaticPackageKey();
 
         //response
         $response['status'] = true;
-        $response['data'] = $result;
+        $response['data'] = $request->all();
         return $response;
     }
 }
