@@ -14,7 +14,7 @@ class ProxyController extends Controller
             return false;
 
         $curl = curl_init();
-
+        $API_KEY = env('PROXY_SERVICE_API_KEY', '8atjBcFKDwvTZCiV');
         curl_setopt_array(
             $curl,
             array(
@@ -28,7 +28,7 @@ class ProxyController extends Controller
                 CURLOPT_CUSTOMREQUEST => $methodType,
                 CURLOPT_POSTFIELDS => json_encode($jsonData),
                 CURLOPT_HTTPHEADER => array(
-                    'api-key: ' . env('PROXY_SERVICE_API_KEY', '8atjBcFKDwvTZCiV'),
+                    'api-key: ' . $API_KEY,
                     'Content-Type: application/json'
                 ),
             )
@@ -84,9 +84,9 @@ class ProxyController extends Controller
     /**
      * Получить список регионов
      * */
-    public function postRegionsList()
+    public function postRegionsList($country_code)
     {
-        $response = $this->requestApi('https://proxyma.io/api/get/regions', [], "GET");
+        $response = $this->requestApi('https://proxyma.io/api/get/regions', ['country_code' => $country_code], "GET");
 
         return $response;
     }
@@ -95,9 +95,9 @@ class ProxyController extends Controller
     /**
      * Получить список городов
      * */
-    public function postCitiesList()
+    public function postCitiesList($country_code, $region_name)
     {
-        $response = $this->requestApi('https://proxyma.io/api/get/cities', [], "GET");
+        $response = $this->requestApi('https://proxyma.io/api/get/cities', ['country_code' => $country_code, 'region_name' => $region_name], "GET");
 
         return $response;
     }
@@ -106,9 +106,9 @@ class ProxyController extends Controller
     /**
      * Получить список листов
      * */
-    public function postList($data)
+    public function postList($package_key)
     {
-        $response = $this->requestApi('https://proxyma.io/api/get/lists', [], "GET");
+        $response = $this->requestApi('https://proxyma.io/api/get/lists', ['packagekey' => $package_key], "GET");
 
         return $response;
     }
@@ -117,7 +117,7 @@ class ProxyController extends Controller
     /**
      * Получить прокси список
      * */
-    public function postProxyList($data)
+    public function postProxyList()
     {
         $response = $this->requestApi('https://proxyma.io/api/get/proxy', [], "GET");
 

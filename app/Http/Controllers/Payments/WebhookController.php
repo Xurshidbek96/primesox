@@ -15,6 +15,7 @@ class WebhookController extends Controller
             return response()->json(['status' => false]);
         $data = file_get_contents('php://input');
         $data = json_decode($data, true);
+        unset($data->sign);
         $secretKey = env('CRYPTOMUS_SECRET_KEY', null);
         $hash = md5(base64_encode(json_encode($data, JSON_UNESCAPED_UNICODE)) . $secretKey);
         if ($hash !== $request->sign || !$request->user_id || !$request->amount)
@@ -33,7 +34,7 @@ class WebhookController extends Controller
         } elseif ($status == "fail" || $status == "system_fail" || $status == "cancel") {
             $payment_status = 'system_fail';
         }
-        DB::insert('insert into transactions set amount=?,currency=?,payment_provider=?,status=?,callback_data=?', [$request->amount, $request->currency, 'cryptomus', $payment_status, json_encode($request->all())]);
+        DB::insert('insert into transactions set user_id=?,amount=?,currency=?,payment_provider=?,status=?,callback_data=?', [$request->user_id,$request->amount, $request->currency, 'cryptomus', $payment_status, json_encode($request->all())]);
         return response()->json(['status' => true]);
     }
 
@@ -59,7 +60,7 @@ class WebhookController extends Controller
         } elseif ($status == "expired" || $status == "refund" || $status == "fail") {
             $payment_status = 'reject';
         }
-        DB::insert('insert into transactions set amount=?,currency=?,payment_provider=?,status=?,callback_data=?', [$request->amount, $request->currency, 'cryptomus', $payment_status, json_encode($request->all())]);
+        DB::insert('insert into transactions set user_id,amount=?,currency=?,payment_provider=?,status=?,callback_data=?', [$request->user_id,$request->amount, $request->currency, 'cryptomus', $payment_status, json_encode($request->all())]);
         return response()->json(['status' => true]);
     }
 }
