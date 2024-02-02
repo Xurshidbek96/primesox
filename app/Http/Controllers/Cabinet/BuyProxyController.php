@@ -37,6 +37,11 @@ class BuyProxyController extends Controller
                 $list = [];
                 break;
         }
+        $list = array_map(function ($element) {
+            $element['status'] = true;
+            return $element;
+        }, $list);
+
         return response()->json(['status' => true, 'data' => $list]);
     }
 
@@ -113,7 +118,7 @@ class BuyProxyController extends Controller
             }
         }
         $proxy = new ProxyController;
-        $list = $proxy->postCitiesList($country_code,$region_name)['result']['data'] ?? [];
+        $list = $proxy->postCitiesList($country_code, $region_name)['result']['data'] ?? [];
         return response()->json(['status' => true, 'data' => $list]);
     }
 
