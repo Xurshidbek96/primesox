@@ -60,7 +60,7 @@ class WebhookController extends Controller
         } elseif ($status == "expired" || $status == "refund" || $status == "fail") {
             $payment_status = 'reject';
         }
-        DB::insert('insert into transactions set user_id,amount=?,currency=?,payment_provider=?,status=?,callback_data=?', [$request->user_id,$request->amount, $request->currency, 'cryptomus', $payment_status, json_encode($request->all())]);
+        DB::insert('insert into transactions set user_id=?,amount=?,currency=?,payment_provider=?,status=?,callback_data=?', [$request->user_id,$request->amount, $request->currency, 'cryptomus', $payment_status, json_encode($request->all())]);
         return response()->json(['status' => true]);
     }
 }

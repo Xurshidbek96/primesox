@@ -157,6 +157,39 @@ class BuyProxyController extends Controller
     }
 
 
+    /**
+     * Packages list
+     * dinamic, static, mobile
+     */
+    public function getInfoPackage($type, $package_key)
+    {
+        $validator = Validator::make(['type' => $type, 'package_key' => $package_key], [
+            'type' => 'required|in:dinamic,static,mobile',
+            'package_key' => 'required|min:2|max:64'
+        ]);
+        if ($validator->fails()) {
+            if (!empty($validator->errors())) {
+                $response['status'] = false;
+                $response['data'] = $validator->errors();
+                return response()->json($response);
+            }
+        }
+        $proxy = new ProxyController;
+        switch ($type) {
+            case "dinamic":
+                $list = $proxy->postInfoPackage($package_key)['result']['data'] ?? [];
+                break;
+            case "static":
+                $list = $proxy->postStaticInfoPackage($package_key)['result']['data'] ?? [];
+                break;
+            case "mobile":
+                $list = [];
+                break;
+        }
+        return response()->json(['status' => true, 'data' => $list]);
+    }
+
+
     public function postBuy(Request $request)
     {
         $requestData = $request->only(['type']);

@@ -152,7 +152,8 @@ class ProxyController extends Controller
      * */
     public function postInfoPackage($package_key)
     {
-        $response = $this->requestApi('https://proxyma.io/api/info/package/{$package_key}', [], "GET");
+
+        $response = $this->requestApi('https://proxyma.io/api/info/package/'.$package_key, [], "GET");
 
         return $response;
     }
@@ -163,7 +164,7 @@ class ProxyController extends Controller
      * */
     public function postToolPackage($package_key)
     {
-        $response = $this->requestApi('https://proxyma.io/api/get/api_tools/{$package_key}', [], "GET");
+        $response = $this->requestApi('https://proxyma.io/api/get/api_tools/'.$package_key, [], "GET");
 
         return $response;
     }
@@ -244,7 +245,7 @@ class ProxyController extends Controller
      * */
     public function postStaticInfoPackage($package_key)
     {
-        $response = $this->requestApi('https://proxyma.io/api/static/info/package/{$package_key}', [], "GET");
+        $response = $this->requestApi('https://proxyma.io/api/static/info/package/'.$package_key, [], "GET");
 
         return $response;
     }
