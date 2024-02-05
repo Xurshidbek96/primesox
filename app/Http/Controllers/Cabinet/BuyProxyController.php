@@ -192,7 +192,7 @@ class BuyProxyController extends Controller
             $percent = 0;
             if ($used !== 0)
                 $percent = round($limit / $used * 100);
-            $list['traffic']['percent'] = $percent;
+            $list['traffic']['percent'] = 72;//$percent;
         }
         return response()->json(['status' => true, 'data' => $list]);
     }
