@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('posts', function (Blueprint $table) {
             $table->id();
-            $table->integer('sub_category_id')->index();
+            $table->integer('sub_category_id')->nullable()->index();
             $table->string('title_ru')->nullable();
             $table->string('title_en')->nullable();
             $table->string('slug')->nullable();
