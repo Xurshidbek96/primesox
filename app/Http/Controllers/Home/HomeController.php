@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Home;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\BlogResource;
 use App\Http\Resources\PostResource;
+use App\Http\Resources\SubCategoryResource;
 use App\Models\Blog;
 use App\Models\Category;
 use App\Models\Faq;
@@ -25,6 +26,16 @@ class HomeController extends Controller
    public function getSubCategories(){
       $data = SubCategory::latest()->get() ;
       return $this->checkData($data) ; 
+   }
+
+   public function getShowSubCategory($id){
+      $data = new SubCategoryResource(SubCategory::find($id)) ;
+      return $this->checkData($data) ; 
+   }
+
+   public function getLocationPosts($location){
+      $data = Post::where('location' , $location)->latest()->get() ;
+      return $this->checkData($data) ;
    }
    public function getPosts(){
       $data = Post::latest()->get() ;
