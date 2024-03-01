@@ -25,6 +25,8 @@ return new class extends Migration
             $table->string('gander')->nullable();
             $table->string('email')->unique();
             $table->string('api_key')->unique();
+            $table->string('proxy_login')->unique();
+            $table->string('proxy_password')->nullable();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
             $table->integer('block_account')->nullable();

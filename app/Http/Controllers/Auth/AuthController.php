@@ -39,6 +39,8 @@ class AuthController extends BaseController
         $input['password'] = bcrypt($input['password']);
         $input['ref_id'] = $this->refGenerate();
         $input['api_key'] = Str::random(16);
+        $input['proxy_login'] = Str::random(12);
+        $input['proxy_password'] = Str::random(10);
         $user = User::create($input);
         $user->assignRole([3]);
         $success['token'] = $user->createToken('MyApp')->plainTextToken;
@@ -95,6 +97,8 @@ class AuthController extends BaseController
             $input['name'] = $response->name;
             $input['ref_id'] = $this->refGenerate();
             $input['api_key'] = Str::random(16);
+            $input['proxy_login'] = Str::random(12);
+            $input['proxy_password'] = Str::random(10);
             $user = User::create($input);
             $user->assignRole([3]);
             $success['token'] = $user->createToken('Google0Auth')->plainTextToken;
@@ -106,8 +110,8 @@ class AuthController extends BaseController
             return response()->json($success);
         }
 
-        if($user) {
-            
+        if ($user) {
+
             $success = Auth::loginUsingId($user->id);
 
             return response()->json([
@@ -115,15 +119,14 @@ class AuthController extends BaseController
                 'message' => 'User Login successfully',
                 'token' => $success->createToken('Google0Auth')->plainTextToken,
                 'token_type' => 'Bearer',
-                'role' =>  $success->roles[0]['name'],
+                'role' => $success->roles[0]['name'],
                 'user' => $success
             ]);
-        }
-        else {
+        } else {
             return $this->sendError('Unauthorised.', ['error' => 'Unauthorised']);
         }
 
-        
+
     }
 
 }
