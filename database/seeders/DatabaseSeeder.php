@@ -20,6 +20,8 @@ class DatabaseSeeder extends Seeder
             SubCategorySeeder::class,
             PostSeeder::class,
             SettingsSeeder::class,
+            PlanSeeder::class,
+            MyOrdersSeeder::class
         ]);
         // \App\Models\User::factory(10)->create();
 

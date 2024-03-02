@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Cabinet;
 
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 
@@ -253,5 +254,37 @@ class BuyProxyController extends Controller
         $response['status'] = true;
         $response['data'] = $result['result']['data'];
         return response()->json($response);
+    }
+
+    public function getMyOrders()
+    {
+        $orders = DB::table('my_orders')
+            ->join('plans', 'my_orders.plan_id', '=', 'plans.id')
+            ->select('my_orders.id', 'plans.name_ru', 'plans.name_en', 'plans.price_month', 'plans.price_traffic', 'plans.traffic', 'plans.port', 'plans.type', 'plans.color_frame', 'plans.show', 'plans.created_at', 'plans.updated_at', )
+            ->where('my_orders.user_id', Auth::User()->id)
+            ->limit(100)
+            ->get();
+
+        return response()->json(['status' => true, 'data' => $orders], 200);
+    }
+
+    public function postBuyPlan(Request $request)
+    {
+        $validator = Validator::make($request->only(['plan_id']), [
+            'plan_id' => 'required|numeric|exists:plans,id'
+        ]);
+
+        if ($validator->fails())
+            return response()->json(['status' => false, 'errors' => $validator->errors()]);
+
+        $insert = DB::table('my_orders')->insertGetId([
+            'user_id' => Auth::user()->id,
+            'plan_id' => $request->plan_id
+        ]);
+
+        if (!$insert)
+            return response()->json(['status' => false, 'errors' => ["Purchase error!"]]);
+
+        return response()->json(['status' => true, 'data' => ['order_id' => $insert]]);
     }
 }

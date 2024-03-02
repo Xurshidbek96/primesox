@@ -14,7 +14,7 @@ class PostSeeder extends Seeder
     public function run(): void
     {
         DB::table('posts')->insert([
-            'category_id' => 1,
+            'sub_category_id' => 1,
             'title_ru' => 'Test 1',
             'title_en' => 'Test 1',
         ]) ;

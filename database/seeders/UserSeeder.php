@@ -19,9 +19,11 @@ class UserSeeder extends Seeder
         $user = User::create([
             'name' => 'SuperAdmin',
             'surname' => 'Admin',
-            'status' =>'active' ,
+            'status' => 'active',
             'email' => 'SuperAdmin@gmail.com',
             'api_key' => Str::random(16),
+            'proxy_login' => Str::random(12),
+            'proxy_password' => Str::random(10),
             'password' => Hash::make('admin12345'),
         ]);
         $user->assignRole([1]);
@@ -30,9 +32,11 @@ class UserSeeder extends Seeder
         $user = User::create([
             'name' => 'Admin',
             'surname' => 'Admin 2',
-            'status' =>'active' ,
+            'status' => 'active',
             'email' => 'Admin@gmail.com',
             'api_key' => Str::random(16),
+            'proxy_login' => Str::random(12),
+            'proxy_password' => Str::random(10),
             'password' => Hash::make('admin12345'),
         ]);
         $user->assignRole([2]);
@@ -42,9 +46,11 @@ class UserSeeder extends Seeder
         $user = User::create([
             'name' => 'User1',
             'surname' => 'Userov2',
-            'status' =>'active' ,
+            'status' => 'active',
             'email' => 'user1@gmail.com',
             'api_key' => Str::random(16),
+            'proxy_login' => Str::random(12),
+            'proxy_password' => Str::random(10),
             'password' => Hash::make('client12345'),
         ]);
         $user->assignRole([3]);
@@ -53,9 +59,11 @@ class UserSeeder extends Seeder
         $user = User::create([
             'name' => 'User2',
             'surname' => 'Userov2',
-            'status' =>'active' ,
+            'status' => 'active',
             'email' => 'user2@gmail.com',
             'api_key' => Str::random(16),
+            'proxy_login' => Str::random(12),
+            'proxy_password' => Str::random(10),
             'password' => Hash::make('client12345'),
         ]);
         $user->assignRole([3]);
