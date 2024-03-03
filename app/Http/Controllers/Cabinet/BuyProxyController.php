@@ -287,4 +287,10 @@ class BuyProxyController extends Controller
 
         return response()->json(['status' => true, 'data' => ['order_id' => $insert]]);
     }
+
+    public function getProxyFormat()
+    {
+        $proxy = new ProxyController;
+        return response()->json(['status' => true, 'data' => ['order_id' => $proxy->getProxyFormat()]]);
+    }
 }
