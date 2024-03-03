@@ -31,6 +31,8 @@ class User extends Authenticatable
         'gender',
         'email',
         'password',
+        'proxy_login',
+        'proxy_password',
         'block_account',
         'api_key',
     ];
