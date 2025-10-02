@@ -1,47 +1,55 @@
 <?php
+
 namespace App\Http\Controllers\Auth;
 
-use Illuminate\Http\Request;
-use App\Http\Controllers\Controller as Controller;
+use Illuminate\Http\JsonResponse;
+use App\Http\Controllers\Controller;
 
-
+/**
+ * BaseController provides common response methods for authentication controllers
+ * 
+ * This controller serves as a base class for authentication-related controllers
+ * and provides standardized response methods for success and error responses.
+ */
 class BaseController extends Controller
 {
     /**
-     * success response method.
+     * Return a successful JSON response
      *
-     * @return \Illuminate\Http\Response
+     * @param mixed $result The data to return
+     * @param string $message Success message
+     * @param int $code HTTP status code (default: 200)
+     * @return JsonResponse
      */
-    public function sendResponse($result, $message)
+    public function sendResponse($result, string $message, int $code = 200): JsonResponse
     {
-    	$response = [
+        $response = [
             'success' => true,
-            'data'    => $result,
+            'data' => $result,
             'message' => $message,
         ];
 
-
-        return response()->json($response, 200);
+        return response()->json($response, $code);
     }
 
-
     /**
-     * return error response.
+     * Return an error JSON response
      *
-     * @return \Illuminate\Http\Response
+     * @param string $error Error message
+     * @param array $errorMessages Additional error details
+     * @param int $code HTTP status code (default: 404)
+     * @return JsonResponse
      */
-    public function sendError($error, $errorMessages = [], $code = 404)
+    public function sendError(string $error, array $errorMessages = [], int $code = 404): JsonResponse
     {
-    	$response = [
+        $response = [
             'success' => false,
             'message' => $error,
         ];
 
-
-        if(!empty($errorMessages)){
+        if (!empty($errorMessages)) {
             $response['data'] = $errorMessages;
         }
-
 
         return response()->json($response, $code);
     }
